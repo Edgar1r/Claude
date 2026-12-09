@@ -20,7 +20,7 @@ export const pricing = {
     webWithCare:       297, // one-time, plus webCareMonthly
     webCareMonthly:     39,
     webOneTime:        397, // one-time, no maintenance
-    reviewsMonthly:     79,
+    reviewsMonthly:     49,
     crmSetup:          149,
   },
   agencyRange: { low: 500, high: 1500 },
