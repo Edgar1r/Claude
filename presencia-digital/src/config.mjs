@@ -12,7 +12,7 @@ export const config = {
 
   // WhatsApp number, digits only, with country code. Change it if WhatsApp
   // lives on a different phone than your calls.
-  whatsapp: '18328278682',
+  whatsapp: '18324058790',
 
   // TODO: put your real email here. Until then, the email link is hidden.
   email: '',
