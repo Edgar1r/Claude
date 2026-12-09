@@ -1,0 +1,385 @@
+// Build: node build.mjs
+// Writes dist/index.html (Spanish), dist/en/index.html (English),
+// thank-you pages, and dist/single.html (one self-contained file, both
+// languages, for previews and the Claude artifact).
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { content } from './src/content.mjs';
+import { pricing as P, money as $ } from './src/pricing.mjs';
+import { config as C } from './src/config.mjs';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const dist = join(root, 'dist');
+const css = readFileSync(join(root, 'src/styles.css'), 'utf8');
+const js = readFileSync(join(root, 'src/app.js'), 'utf8');
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tick = '<span class="tick" aria-hidden="true">✓</span>';
+const check = ([title, sub]) => `<div class="check">${tick}<div><strong>${esc(title)}</strong>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
+const wa = (text) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+const stars = '<span class="stars" aria-hidden="true">★★★★★</span>';
+
+function page(t, { ids, prefix }) {
+  // ids: anchor names per language; prefix: id prefix so both languages can share one file
+  const id = (k) => prefix + ids[k];
+  const clientData = {
+    whatsapp: C.whatsapp,
+    pricing: P,
+    text: {
+      ...t.quote,
+      careLine: t.lang === 'es' ? 'Mantenimiento mensual' : 'Monthly care',
+      reviewsLine: t.lang === 'es' ? 'Sistema de reseñas' : 'Review system',
+      crmLine: t.lang === 'es' ? 'Instalación de CRM' : 'CRM setup',
+      formWaIntro: t.lang === 'es' ? 'Hola Edgar, estos son mis datos:' : 'Hi Edgar, here is my info:',
+      fieldLabels: t.contact.fields,
+    },
+  };
+
+  const quoteBases = ['arranque', 'crecimiento', 'dominio', 'googleOnly', 'webCare', 'webOnce'];
+  const baseAmt = { arranque: P.packages.arranque.setup, crecimiento: P.packages.crecimiento.setup, dominio: P.packages.dominio.setup, googleOnly: P.alacarte.googleOnly, webCare: P.alacarte.webWithCare, webOnce: P.alacarte.webOneTime };
+
+  return `
+<a class="skip" href="#${id('packages')}">${t.lang === 'es' ? 'Saltar a los paquetes' : 'Skip to packages'}</a>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#${prefix}top">Presencia<span> Digital</span></a>
+  <nav class="nav-links" aria-label="${t.lang === 'es' ? 'Principal' : 'Main'}">
+    <a href="#${id('packages')}">${t.nav.packages}</a>
+    <a href="#${id('quote')}">${t.nav.quote}</a>
+    <a href="#${id('faq')}">${t.nav.faq}</a>
+    <a href="#${id('contact')}">${t.nav.contact}</a>
+    <a class="lang" href="${t.nav.switchHref}" hreflang="${t.lang === 'es' ? 'en' : 'es'}" data-switch>${t.nav.switchLabel}</a>
+  </nav>
+</div></header>
+
+<main id="${prefix}top">
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">${esc(t.hero.eyebrow)}</div>
+  <h1>${esc(t.hero.title)}</h1>
+  <p class="sub">${esc(t.hero.sub)}</p>
+  <div class="btns">
+    <a class="btn btn-primary" href="#${id('packages')}">${esc(t.hero.cta)}</a>
+    <a class="btn btn-wa" href="${wa(t.contact.waText)}" target="_blank" rel="noopener">${esc(t.hero.cta2)}</a>
+  </div>
+  <div class="trust">${t.hero.trust.map((x) => `<span>${tick} ${esc(x)}</span>`).join('')}</div>
+</div></section>
+
+<section class="sec bg-soft"><div class="wrap">
+  <div class="head"><h2>${esc(t.what.title)}</h2></div>
+  <div class="grid">${t.what.items.map(([a, b, c]) => `<div class="card"><div class="step-num">${esc(a)}</div><h3 style="font-size:20px">${esc(b)}</h3><p class="muted">${esc(c)}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="sec bg-gray"><div class="wrap">
+  <div class="head"><h2>${esc(t.diff.title)}</h2><p>${esc(t.diff.sub)}</p></div>
+  <div class="grid grid-2">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="lbl-bad">${esc(t.diff.without)}</div>
+      <div class="card" style="padding:20px">
+        <div class="search">${esc(t.diff.query)}</div>
+        <div class="result"><b>${t.diff.compA}</b>${stars} 4.9 · 120 ${t.diff.reviews}<br>${t.diff.openLine}</div>
+        <div class="result"><b>${t.diff.compB}</b>${stars} 4.7 · 86 ${t.diff.reviews}<br>${t.diff.openLine}</div>
+        <div class="result-miss">${esc(t.diff.notShowing)}</div>
+      </div>
+      <p><strong>${t.diff.whyLabel}</strong> ${esc(t.diff.whyWithout)}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="lbl-good">${esc(t.diff.with)}</div>
+      <div class="card" style="padding:20px">
+        <div class="search">${esc(t.diff.query)}</div>
+        <div class="result result-win">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="display:inline">${t.diff.yourBiz}</b><span class="badge">${t.diff.verified}</span></div>
+          <div>${stars} 5.0 · 48 ${t.diff.reviews}</div><div>${t.diff.openUntil}</div>
+          <div class="chips"><span class="pill pill-blue">${t.diff.btns[0]}</span><span class="pill pill-soft">${t.diff.btns[1]}</span><span class="pill pill-soft">${t.diff.btns[2]}</span></div>
+        </div>
+        <div class="result"><b>${t.diff.compA}</b>${stars} 4.9 · 120 ${t.diff.reviews}</div>
+        <div class="result"><b>${t.diff.compB}</b>${stars} 4.7 · 86 ${t.diff.reviews}</div>
+      </div>
+      <p><strong>${t.diff.whyLabel}</strong> ${esc(t.diff.whyWith)}</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><h2>${esc(t.proof.title)}</h2><p>${esc(t.proof.sub)}</p></div>
+  <div class="grid grid-2">
+    <div>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span class="url">blitzwc.com</span></div>
+        <div class="mock-body">
+          <div style="font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--blue-ink)">BLITZ WINDOW CLEANING</div>
+          <div style="font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-0.02em">Crystal Clear Windows. <span style="color:var(--blue-ink)">Done Right.</span></div>
+          <div class="muted">${esc(t.proof.tagline)}</div>
+          <div class="chips">${t.proof.services.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+          <div style="font-weight:600;display:flex;flex-direction:column;gap:6px">${t.proof.checks.map((c) => `<div>${tick} ${esc(c)}</div>`).join('')}</div>
+          <div><span class="pill pill-blue">${esc(t.proof.quoteBtn)}</span></div>
+        </div>
+      </div>
+      <div class="caption">${esc(t.proof.siteLabel)}</div><div class="muted" style="font-size:14px">${esc(t.proof.siteNote)}</div>
+    </div>
+    <div>
+      <div class="mock" style="padding:28px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-weight:700;font-size:26px;letter-spacing:-0.01em">Blitz Window Cleaning</div>
+        <div><strong>5.0</strong> <span style="color:#F5A623;letter-spacing:2px">★★★★★</span> <span class="muted">${esc(t.proof.gbpReviews)}</span></div>
+        <div class="muted">${esc(t.proof.gbpServices)}</div>
+        <div>${tick} ${esc(t.proof.gbpArea)}</div>
+        <div>${tick} (832) 827-8682</div>
+        <div style="display:flex;gap:10px;margin-top:6px">${t.proof.gbpBtns.map((b) => `<span class="pill pill-out">${esc(b)}</span>`).join('')}</div>
+      </div>
+      <div class="caption">${esc(t.proof.gbpLabel)}</div><div class="muted" style="font-size:14px">${esc(t.proof.gbpNote)}</div>
+    </div>
+  </div>
+  <div class="strip">${t.proof.strip.map((s) => `<div>${tick} ${esc(s)}</div>`).join('')}</div>
+</div></section>
+
+<section class="sec-tight" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>${esc(t.trades.title)}</h2><p>${esc(t.trades.sub)}</p></div>
+  <div class="grid">${t.trades.items.map(([n, r, c, d]) => `<div class="card card-line" style="padding:24px;gap:8px">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong style="font-size:19px">${esc(n)}</strong><span class="badge">${t.diff.verified}</span></div>
+    <div class="muted" style="font-size:15px">${stars} ${r} · ${c} ${t.diff.reviews}</div>
+    <div class="muted" style="font-size:15px">${esc(d)}</div>
+    <div class="chips"><span class="pill pill-blue">${t.diff.btns[0]}</span><span class="pill pill-soft">${t.diff.btns[1]}</span></div>
+  </div>`).join('')}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><h2>${esc(t.offer.title)}</h2><p>${esc(t.offer.sub)}</p></div>
+  <div class="grid grid-2">
+    <div class="card card-gray"><h3 style="font-size:24px">${esc(t.offer.gainTitle)}</h3><div class="checks">${t.offer.gain.map(check).join('')}</div></div>
+    <div class="card card-gray"><h3 style="font-size:24px">${esc(t.offer.easyTitle)}</h3><div class="checks">${t.offer.easy.map(check).join('')}</div></div>
+    <div class="card dark" style="flex-basis:100%;background:var(--navy);color:#fff"><h3 style="font-size:24px;color:var(--navy-accent)">${esc(t.offer.bonusTitle)}</h3><div class="checks">${t.offer.bonus.map((b) => check([b])).join('')}</div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="${id('packages')}" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>${esc(t.packages.title)}</h2><p>${esc(t.packages.sub)}</p></div>
+  <div class="grid">${t.packages.tiers.map((tier) => {
+    const pk = P.packages[tier.id];
+    return `<article class="price-card${tier.featured ? ' featured' : ''}">
+      <div class="toprow"><div class="level">${tier.level}</div>${tier.featured ? `<div class="popular">${t.packages.popular}</div>` : ''}</div>
+      <h3>${esc(tier.name)}</h3>
+      <div class="tag">${esc(tier.tag)}</div>
+      <div class="price"><strong>${$(pk.setup)}</strong><span>${t.packages.once}</span></div>
+      <div class="monthly-hint">${t.packages.plusMonthly(P.memberships[pk.membership])}</div>
+      <div class="checks">${tier.features.map(check).join('')}</div>
+      <a class="btn ${tier.featured ? 'btn-primary' : 'btn-dark'}" href="#${id('quote')}" data-pick="${tier.id}">${esc(tier.cta)}</a>
+    </article>`;
+  }).join('')}</div>
+  <div class="compare">
+    <h3>${esc(t.packages.compareTitle)}</h3>
+    <div class="grid">
+      <div class="cmp"><div class="muted" style="font-weight:600">${t.packages.compareThem}</div><strong>${t.packages.compareThemPrice}</strong><div class="muted" style="font-size:15px">${esc(t.packages.compareThemNote)}</div></div>
+      <div class="cmp cmp-us"><div class="muted" style="font-weight:600">${t.packages.compareUs}</div><strong>${t.packages.compareUsPrice}</strong><div class="muted" style="font-size:15px">${esc(t.packages.compareUsNote)}</div></div>
+    </div>
+    <p class="fine">${esc(t.packages.compareFoot)}</p>
+  </div>
+</div></section>
+
+<section class="sec bg-soft" id="${id('quote')}"><div class="wrap">
+  <div class="head"><div class="eyebrow">${t.quote.eyebrow}</div><h2>${esc(t.quote.title)}</h2><p>${esc(t.quote.sub)}</p></div>
+  <div class="quote">
+    <form class="q-panel" id="quote-form" onsubmit="return false">
+      <fieldset class="q-group"><legend>${t.quote.step1}</legend>
+        ${quoteBases.map((b) => `<label class="opt"><input type="radio" name="base" value="${b}"${b === 'crecimiento' ? ' checked' : ''}><span>${esc(t.quote.bases[b])}</span><span class="amt">${$(baseAmt[b])}</span></label>`).join('')}
+      </fieldset>
+      <fieldset class="q-group"><legend>${t.quote.step2}</legend>
+        <label class="opt"><input type="radio" name="care" value="yes" checked><span>${esc(t.quote.careYes)}</span><span class="amt" id="q-care-amt"></span></label>
+        <label class="opt"><input type="radio" name="care" value="no"><span>${esc(t.quote.careNo)}</span></label>
+        <div class="q-note" id="q-care-note" aria-live="polite"></div>
+      </fieldset>
+      <fieldset class="q-group"><legend>${t.quote.step3}</legend>
+        <label class="opt"><input type="checkbox" name="reviews"><span>${esc(t.quote.addReviews)}</span></label>
+        <div class="q-note" id="q-reviews-note" aria-live="polite"></div>
+        <label class="opt"><input type="checkbox" name="crm"><span>${esc(t.quote.addCrm)}</span></label>
+      </fieldset>
+    </form>
+    <aside class="q-sum" aria-live="polite">
+      <div id="q-lines" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="q-total"><span class="lbl">${t.quote.dueLabel}</span><span class="big" id="q-once"></span></div>
+      <div class="q-total"><span class="lbl">${t.quote.monthlyLabel}</span><span class="big" id="q-monthly" style="font-size:32px"></span></div>
+      <a class="btn btn-wa btn-block" id="q-send" href="#" target="_blank" rel="noopener">${esc(t.quote.send)}</a>
+      <p class="fine">${esc(t.quote.fine)}</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="bg-navy sec"><div class="wrap">
+  <div class="head"><div class="eyebrow">${t.membership.eyebrow}</div><h2>${esc(t.membership.title)}</h2><p>${esc(t.membership.sub)}</p></div>
+  <div class="grid">${t.membership.tiers.map((m) => `<article class="mem${m.featured ? ' featured' : ''}">
+    <h3 style="font-size:26px">${esc(m.name)}</h3>
+    <div class="price"><strong>${$(P.memberships[m.id])}</strong><span>${t.membership.perMonth}</span></div>
+    <div class="goes" style="font-size:15px">${t.membership.goesWith(m.pkg)}</div>
+    <div class="checks">${m.features.map(check).join('')}</div>
+  </article>`).join('')}</div>
+  <div class="nofee"><h3>${esc(t.membership.noFeeTitle)}</h3><p>${esc(t.membership.noFee)}</p></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><h2>${esc(t.alacarte.title)}</h2><p>${esc(t.alacarte.sub)}</p></div>
+  <div class="grid">${t.alacarte.items.map((it) => `<div class="card card-gray">
+    <h3>${esc(it.name)}</h3><p class="muted">${esc(it.desc)}</p>
+    <div style="font-weight:600;font-size:20px;margin-top:6px">${it.prices.map(esc).join('<br>')}</div>
+    ${it.note ? `<p class="muted" style="font-size:15px">${esc(it.note)}</p>` : ''}
+  </div>`).join('')}</div>
+</div></section>
+
+<section class="sec bg-soft"><div class="wrap narrow">
+  <div class="head"><div class="eyebrow">${t.crm.eyebrow}</div><h2>${esc(t.crm.title)}</h2><p>${esc(t.crm.sub)}</p></div>
+  <div class="card checks">${t.crm.items.map(check).join('')}</div>
+  <div class="card dark" style="background:var(--navy);color:#fff;margin-top:20px"><h3 style="font-size:28px">${esc(t.crm.priceTitle)}</h3><p style="color:var(--navy-text)">${esc(t.crm.priceNote)}</p></div>
+  <p class="muted center" style="margin-top:20px">${esc(t.crm.foot)}</p>
+</div></section>
+
+<section class="sec bg-gray"><div class="wrap narrow">
+  <div class="head"><div class="eyebrow">${t.ads.eyebrow}</div><h2>${esc(t.ads.title)}</h2></div>
+  <div style="display:flex;flex-direction:column;gap:16px;font-size:19px;line-height:1.6">
+    ${t.ads.qa.map(([q, a]) => `<p><strong>${esc(q)}</strong> ${esc(a)}</p>`).join('')}
+    <div class="card" style="padding:20px 24px"><p><strong>${t.ads.adviceLabel}</strong> ${esc(t.ads.advice)}</p></div>
+    <p class="muted" style="font-size:16px">${esc(t.ads.note)}</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><h2>${esc(t.process.title)}</h2></div>
+  <div class="grid">${t.process.steps.map(([a, b], i) => `<div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-weight:700;font-size:44px;color:var(--blue);line-height:1">${i + 1}</div>
+    <h3 style="font-size:20px;letter-spacing:-0.01em">${esc(a)}</h3><p class="muted">${esc(b)}</p></div>`).join('')}</div>
+  <div class="card card-gray checks" style="margin-top:32px">${t.process.promises.map(([a, b]) => `<div class="check">${tick}<div><strong>${esc(a)}</strong> ${esc(b)}</div></div>`).join('')}</div>
+</div></section>
+
+<section class="sec bg-soft"><div class="wrap narrow">
+  <div class="head"><div class="eyebrow">${t.why.eyebrow}</div><h2>${esc(t.why.title)}</h2></div>
+  <div class="card checks" style="font-size:19px">${t.why.items.map((x) => `<div class="check">${tick}<div>${esc(x)}</div></div>`).join('')}</div>
+  <div class="head" style="margin:72px 0 0"><div class="eyebrow">${t.why.goalEyebrow}</div><h2>${esc(t.why.goalTitle)}</h2><p>${esc(t.why.goal)}</p><strong style="font-size:18px">${esc(C.owner)}</strong></div>
+</div></section>
+
+<section class="sec" id="${id('faq')}"><div class="wrap narrow">
+  <div class="head"><h2>${esc(t.faq.title)}</h2></div>
+  <div class="faq">${t.faq.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+</div></section>
+
+<section class="sec bg-gray" id="${id('contact')}"><div class="wrap">
+  <div class="head"><h2>${esc(t.contact.title)}</h2><p>${esc(t.contact.sub)}</p></div>
+  <div class="btns" style="margin-bottom:40px">
+    <a class="btn btn-primary" href="tel:${C.phoneE164}">${esc(t.contact.call)}</a>
+    <a class="btn btn-wa" href="${wa(t.contact.waText)}" target="_blank" rel="noopener">${t.contact.whatsapp}</a>
+    ${C.email ? `<a class="btn btn-link" href="mailto:${C.email}">${esc(C.email)} ›</a>` : ''}
+  </div>
+  <form class="form" id="contact-form" name="contacto-${t.lang}" method="POST" action="${t.lang === 'es' ? '/gracias/' : '/en/thanks/'}" data-netlify="true" netlify-honeypot="bot-field">
+    <h3>${esc(t.contact.formTitle)}</h3>
+    <input type="hidden" name="form-name" value="contacto-${t.lang}">
+    <p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="row2">
+      <div class="field"><label for="${prefix}f-name">${t.contact.fields.name}</label><input id="${prefix}f-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="${prefix}f-phone">${t.contact.fields.phone}</label><input id="${prefix}f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="${prefix}f-biz">${t.contact.fields.business}</label><input id="${prefix}f-biz" name="business" required></div>
+      <div class="field"><label for="${prefix}f-city">${t.contact.fields.city}</label><input id="${prefix}f-city" name="city" autocomplete="address-level2"></div>
+    </div>
+    <div class="field"><label for="${prefix}f-int">${t.contact.fields.interest}</label><select id="${prefix}f-int" name="interest">${t.contact.interestOptions.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>
+    <div class="field"><label for="${prefix}f-msg">${t.contact.fields.message}</label><textarea id="${prefix}f-msg" name="message"></textarea></div>
+    <button class="btn btn-primary btn-block" type="submit">${t.contact.submit}</button>
+    <p class="privacy">${esc(t.contact.privacy)}</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">${esc(t.contact.footer)}</div></footer>
+
+<div class="sticky">
+  <a class="btn btn-primary" href="tel:${C.phoneE164}">${t.sticky.call}</a>
+  <a class="btn btn-wa" href="${wa(t.contact.waText)}" target="_blank" rel="noopener">${t.sticky.whatsapp}</a>
+</div>
+<script type="application/json" id="pd-data">${JSON.stringify(clientData).replace(/</g, '\\u003c')}</script>`;
+}
+
+function head(t, { inlineAssets, path, alt }) {
+  const url = C.siteUrl ? C.siteUrl.replace(/\/$/, '') : '';
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'ProfessionalService',
+    name: C.brand, founder: C.owner, telephone: C.phoneE164, areaServed: C.city,
+    description: t.meta.description, ...(url ? { url: url + path } : {}),
+  };
+  return `<!DOCTYPE html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(t.meta.title)}</title>
+<meta name="description" content="${esc(t.meta.description)}">
+<meta property="og:title" content="${esc(t.meta.title)}">
+<meta property="og:description" content="${esc(t.meta.description)}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0071E3">
+${url ? `<link rel="canonical" href="${url}${path}">
+<link rel="alternate" hreflang="${t.lang}" href="${url}${path}">
+<link rel="alternate" hreflang="${t.lang === 'es' ? 'en' : 'es'}" href="${url}${alt}">` : ''}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+${inlineAssets ? `<style>${css}</style>` : `<link rel="stylesheet" href="/styles.css">`}
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>`;
+}
+
+const ids = {
+  es: { packages: 'paquetes', quote: 'cotizador', faq: 'preguntas', contact: 'contacto' },
+  en: { packages: 'packages', quote: 'pricing', faq: 'faq', contact: 'contact' },
+};
+
+function thanksPage(t, home) {
+  return `${head(t, { inlineAssets: false, path: '', alt: '' })}
+<body><main class="hero" style="min-height:70vh;display:flex;align-items:center"><div class="wrap">
+<h1 style="font-size:clamp(34px,5vw,52px)">${esc(t.thanks.title)}</h1>
+<p class="sub">${esc(t.thanks.sub)}</p>
+<div class="btns"><a class="btn btn-primary" href="${home}">${esc(t.thanks.back)}</a>
+<a class="btn btn-wa" href="${wa(t.contact.waText)}">WhatsApp</a></div>
+</div></main></body></html>`;
+}
+
+// ── write files ──
+rmSync(dist, { recursive: true, force: true });
+const write = (p, s) => { mkdirSync(dirname(join(dist, p)), { recursive: true }); writeFileSync(join(dist, p), s); };
+
+for (const lang of ['es', 'en']) {
+  const t = content[lang];
+  const path = lang === 'es' ? '/' : '/en/';
+  const html = `${head(t, { inlineAssets: false, path, alt: lang === 'es' ? '/en/' : '/' })}
+<body>${page(t, { ids: ids[lang], prefix: '' })}
+<script src="/app.js" defer></script>
+</body></html>`;
+  write(lang === 'es' ? 'index.html' : 'en/index.html', html);
+}
+write('gracias/index.html', thanksPage(content.es, '/'));
+write('en/thanks/index.html', thanksPage(content.en, '/en/'));
+write('styles.css', css);
+write('app.js', js);
+write('robots.txt', `User-agent: *\nAllow: /\n${C.siteUrl ? `Sitemap: ${C.siteUrl.replace(/\/$/, '')}/sitemap.xml\n` : ''}`);
+if (C.siteUrl) {
+  const u = C.siteUrl.replace(/\/$/, '');
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${u}/</loc></url><url><loc>${u}/en/</loc></url></urlset>\n`);
+}
+
+// Single self-contained file: both languages, toggle with the nav button.
+// Each language runs its own copy of app.js scoped to its own container.
+{
+  const es = page(content.es, { ids: ids.es, prefix: 'es-' });
+  const en = page(content.en, { ids: ids.en, prefix: 'en-' })
+    .replace(/id="(quote-form|q-[a-z-]+|contact-form|pd-data)"/g, 'id="en-$1"');
+  const single = `${head(content.es, { inlineAssets: true, path: '/', alt: '/en/' })}
+<body>
+<div id="es">${es}</div>
+<div id="en" hidden>${en}</div>
+<script>window.PD_MANUAL=true;${js}
+pdInit(document.getElementById('es'),'');pdInit(document.getElementById('en'),'en-');</script>
+<script>
+document.querySelectorAll('[data-switch]').forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();var toEn=!document.getElementById('es').hidden;
+  document.getElementById('es').hidden=toEn;document.getElementById('en').hidden=!toEn;
+  document.documentElement.lang=toEn?'en':'es';window.scrollTo(0,0);});});
+</script>
+</body></html>`;
+  write('single.html', single);
+}
+
+console.log('Built →', dist);

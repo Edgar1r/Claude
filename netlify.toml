@@ -1,0 +1,5 @@
+# Netlify: builds the Presencia Digital site and serves it.
+[build]
+  base    = "presencia-digital"
+  command = "node build.mjs"
+  publish = "dist"
