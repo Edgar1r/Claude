@@ -31,12 +31,14 @@ function page(t, { ids, prefix }) {
       careLine: t.lang === 'es' ? 'Mantenimiento mensual' : 'Monthly care',
       reviewsLine: t.lang === 'es' ? 'Sistema de reseñas' : 'Review system',
       crmLine: t.lang === 'es' ? 'Instalación de CRM' : 'CRM setup',
+      discountLine: t.lang === 'es' ? 'Descuento por los dos juntos' : 'Discount for both together',
+      bundleLine: t.lang === 'es' ? 'Página web + perfil de Google' : 'Website + Google profile',
       formWaIntro: t.lang === 'es' ? 'Hola Edgar, estos son mis datos:' : 'Hi Edgar, here is my info:',
       fieldLabels: t.contact.fields,
     },
   };
 
-  const quoteBases = ['arranque', 'crecimiento', 'dominio', 'googleOnly', 'webCare', 'webOnce'];
+  const quoteBases = ['webOnce', 'googleOnly', 'arranque', 'crecimiento', 'dominio', 'webCare'];
   const baseAmt = { arranque: P.packages.arranque.setup, crecimiento: P.packages.crecimiento.setup, dominio: P.packages.dominio.setup, googleOnly: P.alacarte.googleOnly, webCare: P.alacarte.webWithCare, webOnce: P.alacarte.webOneTime };
 
   return `
@@ -45,6 +47,7 @@ function page(t, { ids, prefix }) {
   <a class="logo" href="#${prefix}top">Presencia<span> Digital</span></a>
   <nav class="nav-links" aria-label="${t.lang === 'es' ? 'Principal' : 'Main'}">
     <a href="#${id('packages')}">${t.nav.packages}</a>
+    <a href="#${id('referral')}">${t.lang === 'es' ? 'Referidos' : 'Referrals'}</a>
     <a href="#${id('quote')}">${t.nav.quote}</a>
     <a href="#${id('faq')}">${t.nav.faq}</a>
     <a href="#${id('contact')}">${t.nav.contact}</a>
@@ -152,18 +155,35 @@ function page(t, { ids, prefix }) {
 
 <section class="sec" id="${id('packages')}" style="padding-top:0"><div class="wrap">
   <div class="head"><h2>${esc(t.packages.title)}</h2><p>${esc(t.packages.sub)}</p></div>
-  <div class="grid">${t.packages.tiers.map((tier) => {
+  <div class="grid">${t.packages.singles.map((c) => {
+    const price = baseAmt[c.id];
+    const full = P.alacarte.webOneTime + P.alacarte.googleOnly;
+    const care = c.id === 'webOnce' ? t.packages.noCare : t.packages.plusMonthly(c.id === 'googleOnly' ? P.alacarte.googleOnlyCare : P.memberships.cuidado);
+    return `<article class="price-card${c.featured ? ' featured' : ''}">
+      <div class="toprow"><div class="level">${c.level}</div>${c.featured ? `<div class="popular">${t.packages.save}</div>` : ''}</div>
+      <h3>${esc(c.name)}</h3>
+      <div class="tag">${esc(c.tag)}</div>
+      <div class="price"><strong>${$(price)}</strong><span>${t.packages.once}</span>${c.featured ? `<s class="was">${t.packages.was(full)}</s>` : ''}</div>
+      <div class="monthly-hint">${care}</div>
+      <div class="checks">${c.features.map(check).join('')}</div>
+      <a class="btn ${c.featured ? 'btn-primary' : 'btn-dark'}" href="#${id('quote')}" data-pick="${c.id}">${esc(c.cta)}</a>
+    </article>`;
+  }).join('')}</div>
+
+  <div class="head" style="margin-top:72px"><h2 style="font-size:clamp(28px,4vw,40px)">${esc(t.packages.moreTitle)}</h2><p>${esc(t.packages.moreSub)}</p></div>
+  <div class="grid grid-2">${t.packages.tiers.map((tier) => {
     const pk = P.packages[tier.id];
-    return `<article class="price-card${tier.featured ? ' featured' : ''}">
-      <div class="toprow"><div class="level">${tier.level}</div>${tier.featured ? `<div class="popular">${t.packages.popular}</div>` : ''}</div>
+    return `<article class="price-card">
+      <div class="toprow"><div class="level">${tier.level}</div></div>
       <h3>${esc(tier.name)}</h3>
       <div class="tag">${esc(tier.tag)}</div>
       <div class="price"><strong>${$(pk.setup)}</strong><span>${t.packages.once}</span></div>
       <div class="monthly-hint">${t.packages.plusMonthly(P.memberships[pk.membership])}</div>
       <div class="checks">${tier.features.map(check).join('')}</div>
-      <a class="btn ${tier.featured ? 'btn-primary' : 'btn-dark'}" href="#${id('quote')}" data-pick="${tier.id}">${esc(tier.cta)}</a>
+      <a class="btn btn-dark" href="#${id('quote')}" data-pick="${tier.id}">${esc(tier.cta)}</a>
     </article>`;
   }).join('')}</div>
+
   <div class="compare">
     <h3>${esc(t.packages.compareTitle)}</h3>
     <div class="grid">
@@ -174,16 +194,42 @@ function page(t, { ids, prefix }) {
   </div>
 </div></section>
 
+<section class="bg-navy sec"><div class="wrap">
+  <div class="head"><div class="eyebrow">${t.membership.eyebrow}</div><h2>${esc(t.membership.title)}</h2><p>${esc(t.membership.sub)}</p></div>
+  <div class="grid">${t.membership.tiers.map((m) => `<article class="mem${m.featured ? ' featured' : ''}">
+    <h3 style="font-size:26px">${esc(m.name)}</h3>
+    <div class="price"><strong>${$(P.memberships[m.id])}</strong><span>${t.membership.perMonth}</span></div>
+    <div class="goes" style="font-size:15px">${t.membership.goesWith(m.pkg)}</div>
+    <div class="checks">${m.features.map(check).join('')}</div>
+  </article>`).join('')}</div>
+  <h3 style="font-size:26px;margin:48px 0 20px;text-align:center">${esc(t.membership.extrasTitle)}</h3>
+  <div class="grid">${t.membership.extras.map((x) => `<div class="mem" style="gap:8px">
+    <strong style="font-size:20px">${esc(x.name)}</strong>
+    <div style="font-weight:700;font-size:24px">${esc(x.price)}</div>
+    <p style="color:var(--navy-text);font-size:15px">${esc(x.desc)}</p>
+  </div>`).join('')}</div>
+  <div class="nofee"><h3>${esc(t.membership.noFeeTitle)}</h3><p>${esc(t.membership.noFee)}</p></div>
+</div></section>
+
+<section class="sec" id="${id('referral')}"><div class="wrap">
+  <div class="head"><div class="eyebrow">${t.referral.eyebrow}</div><h2>${esc(t.referral.title)}</h2><p>${esc(t.referral.sub)}</p></div>
+  <div class="grid">${t.referral.steps.map(([a, b], i) => `<div class="card card-gray">
+    <div style="font-weight:700;font-size:44px;color:var(--green);line-height:1">${i + 1}</div>
+    <h3 style="font-size:22px;letter-spacing:-0.01em">${esc(a)}</h3><p class="muted">${esc(b)}</p></div>`).join('')}</div>
+  <div class="card card-line checks" style="margin-top:20px">${t.referral.rules.map((r) => `<div class="check">${tick}<div>${esc(r)}</div></div>`).join('')}</div>
+  <div class="btns" style="margin-top:28px"><a class="btn btn-wa" href="${wa(t.referral.waText)}" target="_blank" rel="noopener">${esc(t.referral.cta)}</a></div>
+</div></section>
+
 <section class="sec bg-soft" id="${id('quote')}"><div class="wrap">
   <div class="head"><div class="eyebrow">${t.quote.eyebrow}</div><h2>${esc(t.quote.title)}</h2><p>${esc(t.quote.sub)}</p></div>
   <div class="quote">
     <form class="q-panel" id="quote-form" onsubmit="return false">
       <fieldset class="q-group"><legend>${t.quote.step1}</legend>
-        ${quoteBases.map((b) => `<label class="opt"><input type="radio" name="base" value="${b}"${b === 'crecimiento' ? ' checked' : ''}><span>${esc(t.quote.bases[b])}</span><span class="amt">${$(baseAmt[b])}</span></label>`).join('')}
+        ${quoteBases.map((b) => `<label class="opt"><input type="radio" name="base" value="${b}"${b === 'arranque' ? ' checked' : ''}><span>${esc(t.quote.bases[b])}</span><span class="amt">${$(baseAmt[b])}</span></label>`).join('')}
       </fieldset>
       <fieldset class="q-group"><legend>${t.quote.step2}</legend>
-        <label class="opt"><input type="radio" name="care" value="yes" checked><span>${esc(t.quote.careYes)}</span><span class="amt" id="q-care-amt"></span></label>
-        <label class="opt"><input type="radio" name="care" value="no"><span>${esc(t.quote.careNo)}</span></label>
+        <label class="opt"><input type="radio" name="care" value="yes"><span>${esc(t.quote.careYes)}</span><span class="amt" id="q-care-amt"></span></label>
+        <label class="opt"><input type="radio" name="care" value="no" checked><span>${esc(t.quote.careNo)}</span></label>
         <div class="q-note" id="q-care-note" aria-live="polite"></div>
       </fieldset>
       <fieldset class="q-group"><legend>${t.quote.step3}</legend>
@@ -200,26 +246,6 @@ function page(t, { ids, prefix }) {
       <p class="fine">${esc(t.quote.fine)}</p>
     </aside>
   </div>
-</div></section>
-
-<section class="bg-navy sec"><div class="wrap">
-  <div class="head"><div class="eyebrow">${t.membership.eyebrow}</div><h2>${esc(t.membership.title)}</h2><p>${esc(t.membership.sub)}</p></div>
-  <div class="grid">${t.membership.tiers.map((m) => `<article class="mem${m.featured ? ' featured' : ''}">
-    <h3 style="font-size:26px">${esc(m.name)}</h3>
-    <div class="price"><strong>${$(P.memberships[m.id])}</strong><span>${t.membership.perMonth}</span></div>
-    <div class="goes" style="font-size:15px">${t.membership.goesWith(m.pkg)}</div>
-    <div class="checks">${m.features.map(check).join('')}</div>
-  </article>`).join('')}</div>
-  <div class="nofee"><h3>${esc(t.membership.noFeeTitle)}</h3><p>${esc(t.membership.noFee)}</p></div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="head"><h2>${esc(t.alacarte.title)}</h2><p>${esc(t.alacarte.sub)}</p></div>
-  <div class="grid">${t.alacarte.items.map((it) => `<div class="card card-gray">
-    <h3>${esc(it.name)}</h3><p class="muted">${esc(it.desc)}</p>
-    <div style="font-weight:600;font-size:20px;margin-top:6px">${it.prices.map(esc).join('<br>')}</div>
-    ${it.note ? `<p class="muted" style="font-size:15px">${esc(it.note)}</p>` : ''}
-  </div>`).join('')}</div>
 </div></section>
 
 <section class="sec bg-soft"><div class="wrap narrow">
@@ -277,6 +303,7 @@ function page(t, { ids, prefix }) {
       <div class="field"><label for="${prefix}f-city">${t.contact.fields.city}</label><input id="${prefix}f-city" name="city" autocomplete="address-level2"></div>
     </div>
     <div class="field"><label for="${prefix}f-int">${t.contact.fields.interest}</label><select id="${prefix}f-int" name="interest">${t.contact.interestOptions.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>
+    <div class="field"><label for="${prefix}f-ref">${t.contact.fields.referredBy}</label><input id="${prefix}f-ref" name="referredBy"></div>
     <div class="field"><label for="${prefix}f-msg">${t.contact.fields.message}</label><textarea id="${prefix}f-msg" name="message"></textarea></div>
     <button class="btn btn-primary btn-block" type="submit">${t.contact.submit}</button>
     <p class="privacy">${esc(t.contact.privacy)}</p>
@@ -323,8 +350,8 @@ ${inlineAssets ? `<style>${css}</style>` : `<link rel="stylesheet" href="/styles
 }
 
 const ids = {
-  es: { packages: 'paquetes', quote: 'cotizador', faq: 'preguntas', contact: 'contacto' },
-  en: { packages: 'packages', quote: 'pricing', faq: 'faq', contact: 'contact' },
+  es: { packages: 'paquetes', quote: 'cotizador', faq: 'preguntas', contact: 'contacto', referral: 'referidos' },
+  en: { packages: 'packages', quote: 'pricing', faq: 'faq', contact: 'contact', referral: 'referrals' },
 };
 
 function thanksPage(t, home) {

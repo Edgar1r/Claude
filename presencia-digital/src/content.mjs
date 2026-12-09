@@ -5,7 +5,7 @@
 import { pricing as P, money as $ } from './pricing.mjs';
 import { config as C } from './config.mjs';
 
-const pk = P.packages, mb = P.memberships, al = P.alacarte;
+const pk = P.packages, mb = P.memberships, al = P.alacarte, off = P.bundleDiscount, ref = P.referralReward;
 
 export const content = {
   es: {
@@ -21,7 +21,7 @@ export const content = {
       sub: 'Tu página web y tu perfil de Google, listos en días. Sin pagar nada hasta que tu página esté terminada.',
       cta: 'Ver paquetes',
       cta2: 'Escríbeme por WhatsApp',
-      trust: ['Sin depósito', 'Tu dominio es tuyo', 'Hablamos español e inglés'],
+      trust: ['Sin depósito', 'Tu dominio es tuyo', 'Hablamos español e inglés', `Gana ${$(ref)} por cada referido`],
     },
     what: {
       title: '¿Y esto qué hace por mí?',
@@ -78,12 +78,22 @@ export const content = {
       bonus: ['Código QR y mensajes listos para que tus clientes te dejen reseñas.', 'Guía sencilla para manejar tu perfil de Google tú mismo.', 'Explicación de cómo funciona Google Ads, para cuando estés listo.', 'Tu dominio a tu nombre, en tu propia cuenta.'],
     },
     packages: {
-      title: 'Elige tu paquete.',
-      sub: 'Un pago para armarlo todo, cuando tu página esté terminada. Precios pensados para negocios hispanos que quieren crecer sin gastar de más.',
-      once: 'una sola vez', popular: 'La más elegida', plusMonthly: (n) => `Mantenimiento recomendado: ${$(n)}/mes`,
+      title: 'Paga una sola vez.',
+      sub: 'Escoge tu página web, tu perfil de Google, o los dos juntos y ahorra. Pagas cuando tu página esté terminada.',
+      once: 'una sola vez', popular: 'La más elegida', plusMonthly: (n) => `Cuidado mensual opcional: ${$(n)}/mes`,
+      noCare: 'Sin mensualidad. Tú la manejas.',
+      save: `Ahorras ${$(off)}`, was: (n) => `Antes ${$(n)}`,
+      singles: [
+        { id: 'webOnce', level: 'PÁGINA WEB', name: 'Solo página web', tag: 'Tu tarjeta de presentación en internet.', cta: 'Quiero mi página',
+          features: [['Página de hasta 5 secciones', 'Ahí ven tu trabajo y confían en ti.'], ['Se ve bien en el celular', 'La mayoría te va a ver desde su teléfono.'], ['Botón para llamar o escribir', 'Un toque y ya te están contactando.'], ['Lista en 2 a 3 días hábiles']] },
+        { id: 'googleOnly', level: 'PERFIL DE GOOGLE', name: 'Solo Google', tag: 'Para que te encuentren cerca.', cta: 'Quiero mi perfil',
+          features: [['Creamos tu perfil de Google', 'Con tu teléfono, horarios, fotos y servicios.'], ['Lo verificamos', 'Le damos seguimiento hasta que Google lo apruebe.'], ['Listo para recibir reseñas', 'Con tu link y tu código QR.']] },
+        { id: 'arranque', level: 'LOS DOS JUNTOS', name: 'Arranque: Página + Google', tag: 'Para que te encuentren y confíen en ti.', cta: 'Quiero los dos', featured: true,
+          features: [['Todo lo de Solo página web'], ['Todo lo de Solo Google'], [`Ahorras ${$(off)}`, 'Por hacer los dos juntos conmigo.']] },
+      ],
+      moreTitle: '¿Quieres más? Paquetes completos.',
+      moreSub: 'También de un solo pago, para crecer más rápido.',
       tiers: [
-        { id: 'arranque', level: 'BUENO', name: 'Arranque', tag: 'Para que te encuentren.', cta: 'Quiero Arranque',
-          features: [['Perfil de Google listo', 'Apareces cuando buscan tu servicio cerca de ellos.'], ['Página web de hasta 5 secciones', 'Un lugar donde ven tu trabajo y confían en ti.'], ['Se ve bien en el celular', 'La mayoría te va a ver desde su teléfono.'], ['Botón para llamar o escribir', 'Un toque y ya te están contactando.']] },
         { id: 'crecimiento', level: 'MEJOR', name: 'Crecimiento', tag: 'Para que te encuentren y te elijan.', cta: 'Quiero Crecimiento', featured: true,
           features: [['Todo lo de Arranque'], ['Sistema de reseñas', 'Un link y un código QR para que tus clientes contentos te dejen 5 estrellas. Más estrellas, más confianza.'], ['Páginas por servicio', 'Una página por cada cosa que ofreces, para que te encuentren por cada una.'], ['Optimizado para tu zona', 'Armamos todo como Google lo recomienda para que subas entre los negocios cercanos.']] },
         { id: 'dominio', level: 'EL MEJOR', name: 'Dominio Local', tag: 'Para llenar tu agenda.', cta: 'Quiero Dominio Local',
@@ -100,8 +110,8 @@ export const content = {
       sub: 'Escoge lo que necesitas y ve el total al instante. Sin sorpresas.',
       step1: '1. ¿Qué necesitas?', step2: '2. ¿Quieres que lo cuidemos cada mes?', step3: '3. Extras',
       bases: {
-        arranque: 'Arranque', crecimiento: 'Crecimiento', dominio: 'Dominio Local',
-        googleOnly: 'Solo perfil de Google', webCare: 'Solo página web (con mantenimiento)', webOnce: 'Solo página web (pago único)',
+        webOnce: 'Solo página web', googleOnly: 'Solo perfil de Google', arranque: `Página + Google (ahorras ${$(off)})`,
+        crecimiento: 'Crecimiento', dominio: 'Dominio Local', webCare: 'Página web con cuidado mensual',
       },
       careYes: 'Sí, cuídenlo ustedes', careNo: 'No, lo manejo yo',
       careNoNote: 'Sin membresía, cada cambio que me pidas se cobra aparte.',
@@ -133,17 +143,22 @@ export const content = {
         { id: 'crecimiento', name: 'Crecimiento', pkg: 'Crecimiento', featured: true, features: [['Todo lo de Cuidado'], ['Publicaciones cada semana', 'Google ve que tu negocio está activo.'], ['Contestamos tus reseñas', 'Las buenas y las malas, con cuidado.'], ['Reporte mensual sencillo', 'Te decimos en palabras claras qué pasó este mes.']] },
         { id: 'dominio', name: 'Dominio', pkg: 'Dominio Local', features: [['Todo lo de Crecimiento'], ['Cuidamos tus anuncios de Google', 'Los ajustamos cada mes. El gasto en anuncios lo pagas tú a Google.'], ['Llamada de estrategia cada mes', 'Platicamos qué sigue para que sigas creciendo.']] },
       ],
+      extrasTitle: 'Otros planes mensuales',
+      extras: [
+        { name: 'Página web con cuidado', price: `${$(al.webWithCare)} + ${$(al.webCareMonthly)} al mes`, desc: 'Pagas menos al empezar, y nosotros cuidamos tu página y hacemos tus cambios cada mes.' },
+        { name: 'Cuidado de tu perfil de Google', price: `${$(al.googleOnlyCare)} al mes`, desc: 'Para Solo Google. Mantenemos tu información siempre correcta.' },
+        { name: 'Reseñas', price: `${$(al.reviewsMonthly)} al mes`, desc: 'Link, código QR y mensajes para pedir reseñas. Nosotros las contestamos. Se agrega a cualquier opción.' },
+      ],
       noFeeTitle: '¿Apenas estás empezando y prefieres no pagar mensualidad?',
       noFee: 'Sin problema. Te entrego tu página y tu perfil listos, y te explico paso a paso cómo manejarlos tú mismo. Cuando quieras que nosotros lo cuidemos, te sumas a una membresía. Sin membresía, cualquier cambio que me pidas se cobra aparte.',
     },
-    alacarte: {
-      title: '¿Solo necesitas una parte?',
-      sub: 'También lo hacemos por separado.',
-      items: [
-        { name: 'Solo Google', desc: 'Creamos tu perfil de Google, lo verificamos y lo dejamos listo para que te encuentren.', prices: [`${$(al.googleOnly)} pago único`, 'Sin mensualidad'], note: `¿Quieres que lo cuidemos? Membresía opcional de ${$(al.googleOnlyCare)} al mes.` },
-        { name: 'Solo página web', desc: 'Tu página profesional, lista en 2 a 3 días hábiles.', prices: [`${$(al.webWithCare)} + ${$(al.webCareMonthly)} al mes`, `o ${$(al.webOneTime)} pago único`], note: `Con los ${$(al.webCareMonthly)} al mes cuidamos tu página y hacemos tus cambios. Con el pago único, la página es tuya y tú la manejas.` },
-        { name: 'Reseñas', desc: 'Te damos el link, el código QR y los mensajes para pedir reseñas. Nosotros las contestamos. Se agrega a cualquier opción.', prices: [`${$(al.reviewsMonthly)} al mes`] },
-      ],
+    referral: {
+      eyebrow: 'REFIERE Y GANA',
+      title: `Te damos ${$(ref)} por cada negocio que nos mandes.`,
+      sub: 'No es un descuento. Es dinero para ti, por cada persona que nos recomiendes y contrate con nosotros.',
+      steps: [['Me mandas a alguien', 'Un amigo, un familiar o un cliente que tenga negocio. Que me diga tu nombre.'], ['Firma y contrata', 'Cualquier servicio, aunque sea el más barato.'], [`Te damos ${$(ref)}`, 'Cuando la persona firma y paga su servicio, te pagamos a ti.']],
+      rules: [`${$(ref)} por cada persona. Sin límite.`, 'Si la persona no firma y no paga un servicio, no hay pago.'],
+      cta: 'Quiero referir a alguien', waText: 'Hola Edgar, quiero referirte a alguien.',
     },
     crm: {
       eyebrow: 'EXTRA · ORGANIZA TU NEGOCIO',
@@ -176,6 +191,7 @@ export const content = {
         ['¿La página y el dominio son míos?', 'Tu dominio (tu dirección en internet) lo compras tú, en tu propia cuenta. Así siempre es tuyo, pase lo que pase.'],
         ['¿Cuánto cuestan los anuncios de Google?', 'Eso lo decides tú, y se lo pagas directo a Google. Nosotros no cobramos por tus anuncios. Mi consejo: primero junta reseñas.'],
         ['¿Qué necesito mandarte?', 'Fotos de tus trabajos, tu logo si tienes, la lista de tus servicios, las ciudades donde trabajas y tus horarios. Si no tienes logo o fotos buenas, te ayudo.'],
+        [`¿Cómo funciona lo de ${$(ref)} por referir?`, `Si me mandas a alguien y esa persona firma y paga cualquier servicio, aunque sea el más barato, te damos ${$(ref)}. No es descuento, es dinero para ti. Si no firma, no hay pago. No hay límite de referidos.`],
         ['¿Trabajas en inglés también?', 'Sí. Te puedo armar la página en español, en inglés, o en los dos.'],
       ],
     },
@@ -184,8 +200,8 @@ export const content = {
       sub: 'Escríbeme, llámame o deja tus datos y te digo qué paquete te conviene. Sin compromiso.',
       call: `Llamar: ${C.phoneDisplay}`, whatsapp: 'WhatsApp', waText: 'Hola Edgar, quiero información sobre Presencia Digital.',
       formTitle: 'O déjame tus datos y yo te llamo',
-      fields: { name: 'Tu nombre', phone: 'Tu teléfono', business: '¿Qué tipo de negocio tienes?', city: '¿En qué ciudad trabajas?', interest: '¿Qué te interesa?', message: '¿Algo más que deba saber? (opcional)' },
-      interestOptions: ['Todavía no sé', 'Arranque', 'Crecimiento', 'Dominio Local', 'Solo Google', 'Solo página web', 'CRM'],
+      fields: { name: 'Tu nombre', phone: 'Tu teléfono', business: '¿Qué tipo de negocio tienes?', city: '¿En qué ciudad trabajas?', interest: '¿Qué te interesa?', message: '¿Algo más que deba saber? (opcional)', referredBy: '¿Alguien te recomendó? Su nombre (opcional)' },
+      interestOptions: ['Todavía no sé', 'Solo página web', 'Solo Google', 'Página + Google', 'Crecimiento', 'Dominio Local', 'CRM'],
       submit: 'Mandar',
       privacy: 'Solo uso tus datos para contactarte. No los comparto con nadie.',
       footer: `Presencia Digital · Para negocios locales · ${C.city}`,
@@ -207,7 +223,7 @@ export const content = {
       sub: 'Your website and Google profile, ready in days. You pay nothing until your website is finished.',
       cta: 'See packages',
       cta2: 'Message me on WhatsApp',
-      trust: ['No deposit', 'Your domain is yours', 'English and Spanish'],
+      trust: ['No deposit', 'Your domain is yours', 'English and Spanish', `Earn ${$(ref)} per referral`],
     },
     what: {
       title: 'What does this do for me?',
@@ -264,12 +280,22 @@ export const content = {
       bonus: ['QR code and ready-made messages so your customers leave you reviews.', 'A simple guide to managing your Google profile yourself.', "An explanation of how Google Ads works, for when you're ready.", 'Your domain in your name, in your own account.'],
     },
     packages: {
-      title: 'Pick your package.',
-      sub: 'One payment to build it all, when your website is finished. Prices made for Hispanic-owned businesses that want to grow without overspending.',
-      once: 'one time', popular: 'Most popular', plusMonthly: (n) => `Recommended care: ${$(n)}/mo`,
+      title: 'Pay one time.',
+      sub: 'Pick your website, your Google profile, or both together and save. You pay when your website is finished.',
+      once: 'one time', popular: 'Most popular', plusMonthly: (n) => `Optional monthly care: ${$(n)}/mo`,
+      noCare: 'No monthly fee. You manage it.',
+      save: `You save ${$(off)}`, was: (n) => `Was ${$(n)}`,
+      singles: [
+        { id: 'webOnce', level: 'WEBSITE', name: 'Website only', tag: 'Your business card on the internet.', cta: 'I want my website',
+          features: [['Website with up to 5 sections', 'Where they see your work and trust you.'], ['Looks great on a phone', 'Most people will see you from their phone.'], ['Call and message button', "One tap and they're contacting you."], ['Ready in 2 to 3 business days']] },
+        { id: 'googleOnly', level: 'GOOGLE PROFILE', name: 'Google only', tag: 'So people nearby find you.', cta: 'I want my profile',
+          features: [['We create your Google profile', 'With your phone, hours, photos and services.'], ['We get it verified', 'We follow up until Google approves it.'], ['Ready for reviews', 'With your own link and QR code.']] },
+        { id: 'arranque', level: 'BOTH TOGETHER', name: 'Starter: Website + Google', tag: 'So people find you and trust you.', cta: 'I want both', featured: true,
+          features: [['Everything in Website only'], ['Everything in Google only'], [`You save ${$(off)}`, 'For doing both together with me.']] },
+      ],
+      moreTitle: 'Want more? Full packages.',
+      moreSub: 'Also one payment, to grow faster.',
       tiers: [
-        { id: 'arranque', level: 'GOOD', name: 'Starter', tag: 'So people can find you.', cta: 'I want Starter',
-          features: [['Google profile, ready to go', 'You show up when people search for your service nearby.'], ['Website with up to 5 sections', 'A place where they see your work and trust you.'], ['Looks great on a phone', 'Most people will see you from their phone.'], ['Call and message button', "One tap and they're contacting you."]] },
         { id: 'crecimiento', level: 'BETTER', name: 'Growth', tag: 'So people find you and pick you.', cta: 'I want Growth', featured: true,
           features: [['Everything in Starter'], ['Review system', 'A link and a QR code so happy customers leave you 5 stars. More stars, more trust.'], ['A page for each service', 'One page for everything you offer, so people find you for each one.'], ['Optimized for your area', 'We set everything up the way Google recommends, so you climb among nearby businesses.']] },
         { id: 'dominio', level: 'BEST', name: 'Local Leader', tag: 'To fill your schedule.', cta: 'I want Local Leader',
@@ -286,8 +312,8 @@ export const content = {
       sub: 'Pick what you need and see the total right away. No surprises.',
       step1: '1. What do you need?', step2: '2. Want us to look after it every month?', step3: '3. Extras',
       bases: {
-        arranque: 'Starter', crecimiento: 'Growth', dominio: 'Local Leader',
-        googleOnly: 'Google profile only', webCare: 'Website only (with care)', webOnce: 'Website only (one-time)',
+        webOnce: 'Website only', googleOnly: 'Google profile only', arranque: `Website + Google (save ${$(off)})`,
+        crecimiento: 'Growth', dominio: 'Local Leader', webCare: 'Website with monthly care',
       },
       careYes: 'Yes, you take care of it', careNo: "No, I'll manage it",
       careNoNote: 'Without a membership, each change you ask for is billed separately.',
@@ -319,17 +345,22 @@ export const content = {
         { id: 'crecimiento', name: 'Growth', pkg: 'Growth', featured: true, features: [['Everything in Care'], ['Posts every week', 'Google sees your business is active.'], ['We reply to your reviews', 'The good and the bad, with care.'], ['Simple monthly report', 'We tell you in plain words what happened this month.']] },
         { id: 'dominio', name: 'Leader', pkg: 'Local Leader', features: [['Everything in Growth'], ['We look after your Google ads', 'We tune them every month. You pay Google directly for the ad spend.'], ['Monthly strategy call', "We talk about what's next so you keep growing."]] },
       ],
+      extrasTitle: 'Other monthly plans',
+      extras: [
+        { name: 'Website with care', price: `${$(al.webWithCare)} + ${$(al.webCareMonthly)} per month`, desc: 'Pay less to start, and we look after your website and make your changes every month.' },
+        { name: 'Google profile care', price: `${$(al.googleOnlyCare)} per month`, desc: 'For Google only. We keep your info always correct.' },
+        { name: 'Reviews', price: `${$(al.reviewsMonthly)} per month`, desc: 'Link, QR code and messages to ask for reviews. We reply to them. Add it to any option.' },
+      ],
       noFeeTitle: 'Just starting out and prefer no monthly fee?',
       noFee: 'No problem. I hand you your website and profile ready to go, and walk you through how to manage them yourself. When you want us to take care of it, you join a membership. Without a membership, any change you ask me for is billed separately.',
     },
-    alacarte: {
-      title: 'Only need one piece?',
-      sub: 'We do those separately too.',
-      items: [
-        { name: 'Google Only', desc: 'We create your Google profile, verify it, and get it ready so people can find you.', prices: [`${$(al.googleOnly)} one-time`, 'No monthly fee'], note: `Want us to look after it? Optional membership: ${$(al.googleOnlyCare)} a month.` },
-        { name: 'Website Only', desc: 'Your professional website, ready in 2 to 3 business days.', prices: [`${$(al.webWithCare)} + ${$(al.webCareMonthly)} per month`, `or ${$(al.webOneTime)} one-time`], note: `With the ${$(al.webCareMonthly)} a month we look after your site and make your changes. With the one-time price, the site is yours and you manage it.` },
-        { name: 'Reviews', desc: 'We give you the link, the QR code and the messages to ask for reviews. We reply to them. Add it to any option.', prices: [`${$(al.reviewsMonthly)} per month`] },
-      ],
+    referral: {
+      eyebrow: 'REFER AND EARN',
+      title: `We pay you ${$(ref)} for every business you send us.`,
+      sub: "It's not a discount. It's money for you, for every person you recommend who signs up with us.",
+      steps: [['Send me someone', 'A friend, family member or customer who owns a business. Have them mention your name.'], ['They sign up', 'For any service, even the cheapest one.'], [`You get ${$(ref)}`, 'Once they sign and pay for their service, we pay you.']],
+      rules: [`${$(ref)} per person. No limit.`, "If they don't sign and pay for a service, there's no payout."],
+      cta: 'I want to refer someone', waText: "Hi Edgar, I'd like to refer someone to you.",
     },
     crm: {
       eyebrow: 'EXTRA · ORGANIZE YOUR BUSINESS',
@@ -362,6 +393,7 @@ export const content = {
         ['Are the website and domain mine?', 'You buy your domain (your internet address) in your own account. That way it is always yours, no matter what.'],
         ['How much do Google ads cost?', "You decide, and you pay Google directly. We don't charge for your ads. My advice: build up reviews first."],
         ['What do I need to send you?', "Photos of your work, your logo if you have one, your list of services, the cities you work in, and your hours. If you don't have a logo or good photos, I'll help."],
+        [`How does the ${$(ref)} referral work?`, `If you send me someone and they sign and pay for any service, even the cheapest one, you get ${$(ref)}. It's not a discount, it's money for you. If they don't sign up, there's no payout. No limit on referrals.`],
         ['Do you work in Spanish too?', 'Yes. I can build your website in English, Spanish, or both.'],
       ],
     },
@@ -370,8 +402,8 @@ export const content = {
       sub: "Text me, call me, or leave your info and I'll tell you which package fits. No pressure.",
       call: `Call: ${C.phoneDisplay}`, whatsapp: 'WhatsApp', waText: "Hi Edgar, I'd like info about Presencia Digital.",
       formTitle: "Or leave your info and I'll call you",
-      fields: { name: 'Your name', phone: 'Your phone', business: 'What kind of business do you have?', city: 'What city do you work in?', interest: 'What are you interested in?', message: 'Anything else I should know? (optional)' },
-      interestOptions: ['Not sure yet', 'Starter', 'Growth', 'Local Leader', 'Google only', 'Website only', 'CRM'],
+      fields: { name: 'Your name', phone: 'Your phone', business: 'What kind of business do you have?', city: 'What city do you work in?', interest: 'What are you interested in?', message: 'Anything else I should know? (optional)', referredBy: 'Did someone refer you? Their name (optional)' },
+      interestOptions: ['Not sure yet', 'Website only', 'Google only', 'Website + Google', 'Growth', 'Local Leader', 'CRM'],
       submit: 'Send',
       privacy: 'I only use your info to contact you. I never share it.',
       footer: `Presencia Digital · For local businesses · ${C.city}`,

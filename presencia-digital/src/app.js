@@ -43,7 +43,12 @@ window.pdInit = function (root, pre) {
       var d = describe(base);
       var lines = [];
       var once = d.setup, monthly = 0;
-      lines.push([T.bases[base], money(d.setup)]);
+      if (base === 'arranque' && P.bundleDiscount) {
+        lines.push([T.bundleLine, money(d.setup + P.bundleDiscount)]);
+        lines.push([T.discountLine, '-' + money(P.bundleDiscount)]);
+      } else {
+        lines.push([T.bases[base], money(d.setup)]);
+      }
 
       // Care / membership
       var careLocked = d.care === null || d.careIncluded;
@@ -94,7 +99,7 @@ window.pdInit = function (root, pre) {
     root.querySelectorAll('[data-pick]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var input = q.querySelector('input[name="base"][value="' + btn.getAttribute('data-pick') + '"]');
-        if (input) { input.checked = true; out.careYes.checked = true; render(); }
+        if (input) { input.checked = true; render(); }
       });
     });
     render();
@@ -111,7 +116,7 @@ window.pdInit = function (root, pre) {
       if (fd.get('bot-field')) return;
       var btn = f.querySelector('button[type="submit"]');
       btn.disabled = true;
-      var summary = T.formWaIntro + '\n' + ['name', 'phone', 'business', 'city', 'interest', 'message']
+      var summary = T.formWaIntro + '\n' + ['name', 'phone', 'business', 'city', 'interest', 'referredBy', 'message']
         .filter(function (k) { return fd.get(k); })
         .map(function (k) { return '• ' + T.fieldLabels[k] + ': ' + fd.get(k); }).join('\n');
       var fallback = function () { window.location.href = waLink(summary); btn.disabled = false; };
