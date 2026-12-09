@@ -366,7 +366,8 @@ if (C.siteUrl) {
   const es = page(content.es, { ids: ids.es, prefix: 'es-' });
   const en = page(content.en, { ids: ids.en, prefix: 'en-' })
     .replace(/id="(quote-form|q-[a-z-]+|contact-form|pd-data)"/g, 'id="en-$1"');
-  const single = `${head(content.es, { inlineAssets: true, path: '/', alt: '/en/' })}
+  const searchMeta = '<meta name="claude:search" content="Bilingual Spanish and English sales page for Presencia Digital, a small agency that builds websites and Google Business Profiles for local service businesses. Shows three packages, monthly memberships, an interactive quote calculator that sends the quote by WhatsApp, a FAQ and a contact form. Clean Apple-style layout in blue and navy with a language switch.">';
+  const single = `${head(content.es, { inlineAssets: true, path: '/', alt: '/en/' }).replace('</title>', '</title>\n' + searchMeta)}
 <body>
 <div id="es">${es}</div>
 <div id="en" hidden>${en}</div>
