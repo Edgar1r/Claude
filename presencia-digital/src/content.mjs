@@ -59,12 +59,20 @@ export const content = {
       strip: ['Perfil verificado', 'Reseñas de clientes reales', 'Fotos de trabajos', 'Página propia', 'Botón para llamar'],
     },
     trades: {
-      title: 'Sirve para cualquier oficio.',
-      sub: 'Ejemplos ilustrativos de cómo se ve un perfil bien armado. Los nombres y números son de muestra.',
-      items: [
-        ['Plomería Ejemplo', '4.9', 210, 'Plomero · Servicio de emergencia'],
-        ['Chimeneas Ejemplo', '4.8', 96, 'Limpieza de chimeneas · Inspección'],
-        ['Techos Ejemplo', '5.0', 74, 'Reparación e instalación de techos'],
+      title: 'Así te van a encontrar.',
+      sub: 'Mira lo que pasa cuando alguien busca tu servicio en su celular. Toca un oficio para verlo.',
+      real: 'Negocio real: el mío', sample: 'Ejemplo ilustrativo',
+      sponsored: 'Patrocinado', verified: '✓ Verificado', reviews: 'reseñas',
+      btns: ['Llamar', 'Mensaje', 'Sitio web'],
+      compA: ['Competidor A', '4.5', '31'], compB: ['Competidor B', '4.2', '12'],
+      pause: 'Pausar', play: 'Reproducir',
+      foot: 'Los ejemplos usan nombres y fotos de muestra. Blitz Window Cleaning es mi negocio real.',
+      slides: [
+        { q: 'window cleaning near me', label: 'Ventanas', name: 'Blitz Window Cleaning', rating: '5.0', count: '40+', cat: 'Limpieza de ventanas · Norte de Houston', tag: 'Sin manchas, o regresamos gratis', scenes: ['windows', 'house', 'windows'], real: true },
+        { q: 'chimney repair near me', label: 'Chimeneas', name: 'Chimeneas Ejemplo', rating: '4.9', count: '96', cat: 'Reparación e inspección de chimeneas', tag: 'Servicio el mismo día', scenes: ['chimney', 'brick', 'fire'] },
+        { q: 'mobile detailing near me', label: 'Detailing', name: 'Detailing Ejemplo', rating: '5.0', count: '58', cat: 'Detallado de autos a domicilio', tag: 'Vamos a tu casa', scenes: ['car', 'shine', 'car'] },
+        { q: 'pressure washing near me', label: 'Pressure washing', name: 'Pressure Washing Ejemplo', rating: '4.9', count: '72', cat: 'Lavado a presión · Casas y banquetas', tag: 'Cotización gratis', scenes: ['driveway', 'house', 'driveway'] },
+        { q: 'plumber near me', label: 'Plomería', name: 'Plomería Ejemplo', rating: '4.8', count: '210', cat: 'Plomero · Emergencias', tag: 'Abierto 24 horas', scenes: ['pipe', 'house', 'pipe'] },
       ],
     },
     offer: {
@@ -274,12 +282,20 @@ export const content = {
       strip: ['Verified profile', 'Real customer reviews', 'Photos of our work', 'Our own website', 'Call button'],
     },
     trades: {
-      title: 'It works for any trade.',
-      sub: 'Illustrative examples of a well-built profile. Names and numbers are samples.',
-      items: [
-        ['Sample Plumbing', '4.9', 210, 'Plumber · Emergency service'],
-        ['Sample Chimney Care', '4.8', 96, 'Chimney cleaning · Inspections'],
-        ['Sample Roofing', '5.0', 74, 'Roof repair and installation'],
+      title: 'This is how they will find you.',
+      sub: 'Watch what happens when someone searches for your service on their phone. Tap a trade to see it.',
+      real: 'Real business: mine', sample: 'Illustrative example',
+      sponsored: 'Sponsored', verified: '✓ Verified', reviews: 'reviews',
+      btns: ['Call', 'Message', 'Website'],
+      compA: ['Competitor A', '4.5', '31'], compB: ['Competitor B', '4.2', '12'],
+      pause: 'Pause', play: 'Play',
+      foot: 'Examples use sample names and pictures. Blitz Window Cleaning is my real business.',
+      slides: [
+        { q: 'window cleaning near me', label: 'Windows', name: 'Blitz Window Cleaning', rating: '5.0', count: '40+', cat: 'Window cleaning · North Houston', tag: 'Spot-free, or we come back free', scenes: ['windows', 'house', 'windows'], real: true },
+        { q: 'chimney repair near me', label: 'Chimneys', name: 'Sample Chimney Co.', rating: '4.9', count: '96', cat: 'Chimney repair and inspection', tag: 'Same-day service', scenes: ['chimney', 'brick', 'fire'] },
+        { q: 'mobile detailing near me', label: 'Detailing', name: 'Sample Detailing', rating: '5.0', count: '58', cat: 'Mobile car detailing', tag: 'We come to you', scenes: ['car', 'shine', 'car'] },
+        { q: 'pressure washing near me', label: 'Pressure washing', name: 'Sample Pressure Washing', rating: '4.9', count: '72', cat: 'Pressure washing · Homes and driveways', tag: 'Free quote', scenes: ['driveway', 'house', 'driveway'] },
+        { q: 'plumber near me', label: 'Plumbing', name: 'Sample Plumbing', rating: '4.8', count: '210', cat: 'Plumber · Emergencies', tag: 'Open 24 hours', scenes: ['pipe', 'house', 'pipe'] },
       ],
     },
     offer: {

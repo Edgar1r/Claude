@@ -136,14 +136,35 @@ function page(t, { ids, prefix }) {
   <div class="strip">${t.proof.strip.map((s) => `<div>${tick} ${esc(s)}</div>`).join('')}</div>
 </div></section>
 
-<section class="sec-tight" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>${esc(t.trades.title)}</h2><p>${esc(t.trades.sub)}</p></div>
-  <div class="grid">${t.trades.items.map(([n, r, c, d]) => `<div class="card card-line" style="padding:24px;gap:8px">
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong style="font-size:19px">${esc(n)}</strong><span class="badge">${t.diff.verified}</span></div>
-    <div class="muted" style="font-size:15px">${stars} ${r} · ${c} ${t.diff.reviews}</div>
-    <div class="muted" style="font-size:15px">${esc(d)}</div>
-    <div class="chips"><span class="pill pill-blue">${t.diff.btns[0]}</span><span class="pill pill-soft">${t.diff.btns[1]}</span></div>
-  </div>`).join('')}</div>
+<section class="sec demo-sec" id="${prefix}demo"><div class="wrap">
+  <div class="demo">
+    <div class="demo-copy">
+      <h2>${esc(t.trades.title)}</h2>
+      <p class="muted" style="font-size:20px">${esc(t.trades.sub)}</p>
+      <div class="demo-tabs" role="tablist">${t.trades.slides.map((sl, i) => `<button type="button" role="tab" class="demo-tab" data-i="${i}" aria-selected="${i === 0}">${esc(sl.label)}</button>`).join('')}</div>
+      <button type="button" class="demo-pause" data-pause="${esc(t.trades.pause)}" data-play="${esc(t.trades.play)}">${esc(t.trades.pause)}</button>
+      <p class="fine" style="text-align:left">${esc(t.trades.foot)}</p>
+    </div>
+    <div class="phone" aria-live="off">
+      <div class="ph-notch"></div>
+      ${t.trades.slides.map((sl, i) => `<div class="demo-slide${i === 0 ? ' active' : ''}" data-q="${esc(sl.q)}">
+        <div class="ph-map"><i style="left:22%;top:38%"></i><i style="left:58%;top:24%"></i><i style="left:74%;top:60%"></i><b style="left:44%;top:52%"></b></div>
+        <div class="ph-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="q-text"></span><span class="caret"></span></div>
+        <div class="ph-results">
+          <div class="ph-card ph-win">
+            <div class="ph-badge">${sl.real ? esc(t.trades.real) : esc(t.trades.sample)}</div>
+            <div class="ph-name">${esc(sl.name)} <span class="badge">${t.trades.verified}</span></div>
+            <div class="ph-meta"><b>${sl.rating}</b> <span class="stars" aria-hidden="true">★★★★★</span> (${sl.count} ${t.trades.reviews})</div>
+            <div class="ph-meta">${esc(sl.cat)}</div>
+            <div class="ph-photos">${sl.scenes.map((k, j) => scene(k, j)).join('')}</div>
+            <div class="ph-tag">${tick} ${esc(sl.tag)}</div>
+            <div class="ph-btns"><span class="pill pill-blue">${t.trades.btns[0]}</span><span class="pill pill-soft">${t.trades.btns[1]}</span><span class="pill pill-soft">${t.trades.btns[2]}</span></div>
+          </div>
+          ${[t.trades.compA, t.trades.compB].map(([n, r, c]) => `<div class="ph-card"><div class="ph-name" style="font-size:15px">${esc(n)}</div><div class="ph-meta">${r} <span class="stars" aria-hidden="true">★</span> (${c} ${t.trades.reviews})</div></div>`).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -371,6 +392,38 @@ ${inlineAssets ? `<style>${css}</style>` : `<link rel="stylesheet" href="/styles
 }
 
 const FAVICON = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#0071E3'/><path d='M22 48V16h12a10 10 0 0 1 0 20h-6v12z M28 30h6a4 4 0 0 0 0-8h-6z' fill='#fff' fill-rule='evenodd'/></svg>");
+
+// Small drawn "photos" for the demo. Flat shapes, one per trade.
+function scene(kind, j) {
+  const skies = ['#BFDBFE', '#FDE68A', '#C7D2FE'];
+  const sky = skies[j % 3];
+  const W = (inner, bg = sky) => `<svg class="ph-photo" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="${bg}"/>${inner}</svg>`;
+  const ground = '<rect y="72" width="120" height="18" fill="#86EFAC"/>';
+  switch (kind) {
+    case 'windows': return W(`${ground}<rect x="18" y="22" width="84" height="52" fill="#F5F5F4"/><rect x="18" y="16" width="84" height="8" fill="#78716C"/>
+      ${[26, 50, 74].map((x) => `<rect x="${x}" y="32" width="18" height="24" fill="#60A5FA"/><path d="M${x + 3} ${52} l12 -16" stroke="#fff" stroke-width="2" opacity=".8"/>`).join('')}
+      <path d="M96 26 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#fff"/>`);
+    case 'house': return W(`${ground}<path d="M20 46 60 18 100 46z" fill="#9A3412"/><rect x="28" y="44" width="64" height="30" fill="#FEF3C7"/>
+      <rect x="54" y="54" width="12" height="20" fill="#78350F"/><rect x="34" y="52" width="14" height="12" fill="#60A5FA"/><rect x="72" y="52" width="14" height="12" fill="#60A5FA"/>`);
+    case 'chimney': return W(`<path d="M0 90 0 60 60 30 120 60 120 90z" fill="#57534E"/><rect x="72" y="18" width="20" height="36" fill="#B45309"/>
+      ${[24, 32, 40, 48].map((y) => `<path d="M72 ${y}h20" stroke="#7C2D12" stroke-width="1.5"/>`).join('')}<rect x="69" y="14" width="26" height="6" fill="#44403C"/>
+      <circle cx="40" cy="48" r="6" fill="#1D1D1F"/><rect x="36" y="54" width="8" height="12" fill="#1D1D1F"/>`);
+    case 'brick': return W(`${[0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${c * 32 - (r % 2) * 16}" y="${r * 15}" width="30" height="13" fill="#C2410C"/>`).join('')).join('')}`, '#7C2D12');
+    case 'fire': return W(`<rect x="20" y="20" width="80" height="60" fill="#292524"/><rect x="14" y="14" width="92" height="8" fill="#A8A29E"/>
+      <path d="M44 74 c-6 -14 8 -18 4 -32 c10 8 14 16 12 22 c4 -4 4 -10 2 -14 c10 8 10 18 6 24z" fill="#F97316"/><path d="M52 74 c-2 -8 4 -10 4 -18 c6 6 8 12 4 18z" fill="#FDE047"/>`, '#E7E5E4');
+    case 'car': return W(`<rect y="66" width="120" height="24" fill="#A8A29E"/><path d="M18 64 c0 -10 8 -12 16 -14 l12 -12 h30 l14 12 c10 2 14 6 14 14z" fill="#1D4ED8"/>
+      <path d="M50 40 h24 l10 10 h-40z" fill="#BFDBFE"/><circle cx="38" cy="66" r="8" fill="#1D1D1F"/><circle cx="88" cy="66" r="8" fill="#1D1D1F"/>
+      <path d="M100 30 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#fff"/>`);
+    case 'shine': return W(`<path d="M0 90 0 50 c30 -20 90 -20 120 0 v40z" fill="#DC2626"/><path d="M14 54 c30 -14 70 -14 92 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>
+      <path d="M60 20 l4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 8 -4z" fill="#fff"/><path d="M92 34 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#fff"/>`, '#1E293B');
+    case 'driveway': return W(`${ground}<path d="M30 90 50 40 h20 l20 50z" fill="#78716C"/><path d="M60 90 60 40 h10 l20 50z" fill="#E7E5E4"/>
+      <path d="M86 30 l-14 18" stroke="#0EA5E9" stroke-width="3"/><circle cx="88" cy="28" r="3" fill="#1D1D1F"/>
+      ${[0, 1, 2].map((i) => `<circle cx="${68 + i * 4}" cy="${52 + i * 3}" r="1.5" fill="#7DD3FC"/>`).join('')}`);
+    case 'pipe': return W(`<rect x="0" y="40" width="70" height="14" fill="#94A3B8"/><rect x="60" y="40" width="14" height="50" fill="#94A3B8"/>
+      <rect x="54" y="36" width="26" height="22" rx="3" fill="#64748B"/><path d="M90 20 l14 14 -6 6 -14 -14z" fill="#DC2626"/><rect x="72" y="30" width="22" height="6" transform="rotate(45 83 33)" fill="#475569"/>`, '#E0F2FE');
+    default: return W('');
+  }
+}
 
 const ids = {
   es: { packages: 'paquetes', quote: 'cotizador', faq: 'preguntas', contact: 'contacto', referral: 'referidos' },

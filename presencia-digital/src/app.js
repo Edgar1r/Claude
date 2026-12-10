@@ -105,6 +105,49 @@ window.pdInit = function (root, pre) {
     render();
   }
 
+  // ── Live search demo ─────────────────────────────────────
+  var demo = root.querySelector('.demo');
+  if (demo) {
+    var slides = demo.querySelectorAll('.demo-slide');
+    var tabs = demo.querySelectorAll('.demo-tab');
+    var pauseBtn = demo.querySelector('.demo-pause');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur = 0, timers = [], playing = !reduce, visible = false;
+    var clear = function () { timers.forEach(clearTimeout); timers = []; };
+    function show(i) {
+      clear();
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('active', k === cur); s.classList.remove('show'); });
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === cur)); });
+      var sl = slides[cur], q = sl.getAttribute('data-q'), out = sl.querySelector('.q-text');
+      if (reduce) { out.textContent = q; sl.classList.add('show'); return; }
+      out.textContent = '';
+      var n = 0;
+      (function type() {
+        out.textContent = q.slice(0, n++);
+        if (n <= q.length) timers.push(setTimeout(type, 55 + Math.random() * 45));
+        else timers.push(setTimeout(function () {
+          sl.classList.add('show');
+          if (playing && visible) timers.push(setTimeout(function () { show(cur + 1); }, 4200));
+        }, 450));
+      })();
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(+t.getAttribute('data-i')); }); });
+    pauseBtn.addEventListener('click', function () {
+      playing = !playing;
+      pauseBtn.textContent = pauseBtn.getAttribute(playing ? 'data-pause' : 'data-play');
+      if (playing) show(cur + 1);
+    });
+    if (reduce) pauseBtn.hidden = true;
+    // Only animate while the demo is on screen.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var was = visible; visible = es[0].isIntersecting;
+        if (visible && !was) show(cur);
+      }, { threshold: 0.3 }).observe(demo);
+    } else { visible = true; show(0); }
+  }
+
   // ── Contact form ─────────────────────────────────────────────
   // Posts to Netlify Forms. If that fails (e.g. not hosted on Netlify yet),
   // it opens WhatsApp with the same info so no lead is ever lost.
