@@ -73,6 +73,10 @@ export const content = {
         { q: 'mobile detailing near me', label: 'Detailing', name: 'Detailing Ejemplo', rating: '5.0', count: '58', cat: 'Detallado de autos a domicilio', tag: 'Vamos a tu casa', scenes: ['car', 'shine', 'car'] },
         { q: 'pressure washing near me', label: 'Pressure washing', name: 'Pressure Washing Ejemplo', rating: '4.9', count: '72', cat: 'Lavado a presión · Casas y banquetas', tag: 'Cotización gratis', scenes: ['driveway', 'house', 'driveway'] },
         { q: 'plumber near me', label: 'Plomería', name: 'Plomería Ejemplo', rating: '4.8', count: '210', cat: 'Plomero · Emergencias', tag: 'Abierto 24 horas', scenes: ['pipe', 'house', 'pipe'] },
+        { q: 'landscaping near me', label: 'Jardinería', name: 'Jardinería Ejemplo', rating: '4.9', count: '134', cat: 'Jardinería · Corte de pasto y diseño', tag: 'Servicio semanal o cada 15 días', scenes: ['lawn', 'mower', 'lawn'] },
+        { q: 'house cleaning near me', label: 'Limpieza de casas', name: 'Limpieza Ejemplo', rating: '5.0', count: '88', cat: 'Limpieza de casas · Residencial', tag: 'Productos incluidos', scenes: ['room', 'sparkle', 'room'] },
+        { q: 'roofing contractor near me', label: 'Techos', name: 'Techos Ejemplo', rating: '4.8', count: '167', cat: 'Techos · Reparación e instalación', tag: 'Inspección gratis', scenes: ['roof', 'shingles', 'roof'] },
+        { q: 'ac repair near me', label: 'Aire acondicionado', name: 'HVAC Ejemplo', rating: '4.9', count: '245', cat: 'Aire acondicionado y calefacción', tag: 'Servicio de emergencia', scenes: ['ac', 'thermo', 'ac'] },
       ],
     },
     offer: {
@@ -296,6 +300,10 @@ export const content = {
         { q: 'mobile detailing near me', label: 'Detailing', name: 'Sample Detailing', rating: '5.0', count: '58', cat: 'Mobile car detailing', tag: 'We come to you', scenes: ['car', 'shine', 'car'] },
         { q: 'pressure washing near me', label: 'Pressure washing', name: 'Sample Pressure Washing', rating: '4.9', count: '72', cat: 'Pressure washing · Homes and driveways', tag: 'Free quote', scenes: ['driveway', 'house', 'driveway'] },
         { q: 'plumber near me', label: 'Plumbing', name: 'Sample Plumbing', rating: '4.8', count: '210', cat: 'Plumber · Emergencies', tag: 'Open 24 hours', scenes: ['pipe', 'house', 'pipe'] },
+        { q: 'landscaping near me', label: 'Landscaping', name: 'Sample Landscaping', rating: '4.9', count: '134', cat: 'Landscaping · Lawn care and design', tag: 'Weekly or biweekly service', scenes: ['lawn', 'mower', 'lawn'] },
+        { q: 'house cleaning near me', label: 'House cleaning', name: 'Sample Cleaning Co.', rating: '5.0', count: '88', cat: 'House cleaning · Residential', tag: 'Supplies included', scenes: ['room', 'sparkle', 'room'] },
+        { q: 'roofing contractor near me', label: 'Roofing', name: 'Sample Roofing', rating: '4.8', count: '167', cat: 'Roofing · Repair and installation', tag: 'Free inspection', scenes: ['roof', 'shingles', 'roof'] },
+        { q: 'ac repair near me', label: 'HVAC', name: 'Sample HVAC', rating: '4.9', count: '245', cat: 'Air conditioning and heating', tag: 'Emergency service', scenes: ['ac', 'thermo', 'ac'] },
       ],
     },
     offer: {

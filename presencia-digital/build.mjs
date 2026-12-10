@@ -421,6 +421,25 @@ function scene(kind, j) {
       ${[0, 1, 2].map((i) => `<circle cx="${68 + i * 4}" cy="${52 + i * 3}" r="1.5" fill="#7DD3FC"/>`).join('')}`);
     case 'pipe': return W(`<rect x="0" y="40" width="70" height="14" fill="#94A3B8"/><rect x="60" y="40" width="14" height="50" fill="#94A3B8"/>
       <rect x="54" y="36" width="26" height="22" rx="3" fill="#64748B"/><path d="M90 20 l14 14 -6 6 -14 -14z" fill="#DC2626"/><rect x="72" y="30" width="22" height="6" transform="rotate(45 83 33)" fill="#475569"/>`, '#E0F2FE');
+    case 'lawn': return W(`<rect y="44" width="120" height="46" fill="#4ADE80"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${i * 20}" y="44" width="10" height="46" fill="#22C55E"/>`).join('')}
+      <circle cx="22" cy="40" r="12" fill="#15803D"/><rect x="20" y="40" width="4" height="10" fill="#78350F"/><circle cx="98" cy="36" r="14" fill="#166534"/><rect x="96" y="36" width="4" height="12" fill="#78350F"/>
+      ${[30, 50, 70].map((x) => `<circle cx="${x}" cy="70" r="3" fill="#F472B6"/>`).join('')}`);
+    case 'mower': return W(`<rect y="56" width="120" height="34" fill="#4ADE80"/><rect x="0" y="56" width="58" height="34" fill="#22C55E"/>
+      <rect x="44" y="52" width="36" height="14" rx="4" fill="#DC2626"/><path d="M78 54 96 26" stroke="#1D1D1F" stroke-width="3"/><path d="M92 26h10" stroke="#1D1D1F" stroke-width="3"/>
+      <circle cx="50" cy="68" r="5" fill="#1D1D1F"/><circle cx="74" cy="68" r="5" fill="#1D1D1F"/>`);
+    case 'room': return W(`<rect y="64" width="120" height="26" fill="#D6B98C"/><rect x="14" y="16" width="34" height="26" fill="#BAE6FD" stroke="#fff" stroke-width="3"/>
+      <rect x="56" y="44" width="50" height="20" rx="4" fill="#6366F1"/><rect x="56" y="38" width="50" height="10" rx="4" fill="#818CF8"/>
+      <path d="M20 86 c10 -6 30 -6 40 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M100 18 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#FDE047"/>`, '#F5F5F4');
+    case 'sparkle': return W(`<rect x="20" y="58" width="80" height="6" fill="#A8A29E"/><rect x="40" y="30" width="14" height="28" rx="3" fill="#38BDF8"/><rect x="43" y="22" width="8" height="10" fill="#0EA5E9"/>
+      <rect x="62" y="38" width="20" height="20" rx="3" fill="#FACC15"/><path d="M30 20 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#fff"/><path d="M92 26 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#fff"/>`, '#A5F3FC');
+    case 'roof': return W(`${ground}<path d="M10 52 60 20 110 52z" fill="#334155"/>${[30, 38, 46].map((y) => `<path d="M${10 + (y - 20) * 1.55} ${y}h${100 - (y - 20) * 3.1}" stroke="#1E293B" stroke-width="1.5"/>`).join('')}
+      <rect x="22" y="52" width="76" height="22" fill="#F5F5F4"/><path d="M84 18 l10 34" stroke="#A16207" stroke-width="3"/><path d="M92 18 l10 34" stroke="#A16207" stroke-width="3"/>
+      ${[24, 32, 40].map((y) => `<path d="M${86 + (y - 18) * .29} ${y}h8" stroke="#A16207" stroke-width="2"/>`).join('')}`);
+    case 'shingles': return W(`${[0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2, 3, 4].map((c) => `<rect x="${c * 26 - (r % 2) * 13}" y="${r * 15}" width="24" height="14" rx="2" fill="${(r + c) % 3 ? '#475569' : '#334155'}"/>`).join('')).join('')}`, '#1E293B');
+    case 'ac': return W(`${ground}<rect x="30" y="34" width="60" height="40" rx="4" fill="#E2E8F0"/><circle cx="60" cy="54" r="15" fill="#94A3B8"/>
+      <path d="M60 54 l0 -12 M60 54 l11 6 M60 54 l-11 6" stroke="#475569" stroke-width="4" stroke-linecap="round"/><path d="M96 30 q6 6 0 12 q-6 6 0 12" stroke="#38BDF8" stroke-width="3" fill="none"/>`);
+    case 'thermo': return W(`<rect x="34" y="18" width="52" height="56" rx="10" fill="#fff"/><circle cx="60" cy="46" r="18" fill="none" stroke="#38BDF8" stroke-width="5"/>
+      <text x="60" y="52" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="16" fill="#1D1D1F">72°</text>`, '#E0F2FE');
     default: return W('');
   }
 }
