@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { content } from './src/content.mjs';
 import { pricing as P, money as $ } from './src/pricing.mjs';
 import { config as C } from './src/config.mjs';
+import { agreementBody, agreementCss } from './src/agreement.mjs';
+import { existsSync, copyFileSync } from 'node:fs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist');
@@ -338,6 +340,12 @@ function head(t, { inlineAssets, path, alt }) {
 <meta property="og:description" content="${esc(t.meta.description)}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0071E3">
+<meta property="og:locale" content="${t.lang === 'es' ? 'es_US' : 'en_US'}">
+<link rel="icon" href="${FAVICON}">
+${url ? `<meta property="og:image" content="${url}/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="${url}${path}">
+<meta name="twitter:card" content="summary_large_image">` : ''}
 ${url ? `<link rel="canonical" href="${url}${path}">
 <link rel="alternate" hreflang="${t.lang}" href="${url}${path}">
 <link rel="alternate" hreflang="${t.lang === 'es' ? 'en' : 'es'}" href="${url}${alt}">` : ''}
@@ -348,6 +356,8 @@ ${inlineAssets ? `<style>${css}</style>` : `<link rel="stylesheet" href="/styles
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>`;
 }
+
+const FAVICON = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#0071E3'/><path d='M22 48V16h12a10 10 0 0 1 0 20h-6v12z M28 30h6a4 4 0 0 0 0-8h-6z' fill='#fff' fill-rule='evenodd'/></svg>");
 
 const ids = {
   es: { packages: 'paquetes', quote: 'cotizador', faq: 'preguntas', contact: 'contacto', referral: 'referidos' },
@@ -386,6 +396,21 @@ if (C.siteUrl) {
   const u = C.siteUrl.replace(/\/$/, '');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${u}/</loc></url><url><loc>${u}/en/</loc></url></urlset>\n`);
 }
+
+// Client agreement (not linked from the site, hidden from Google).
+for (const lang of ['es', 'en']) {
+  const out = lang === 'es' ? 'acuerdo/index.html' : 'en/agreement/index.html';
+  write(out, `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${lang === 'es' ? 'Acuerdo de servicio' : 'Service agreement'} | Presencia Digital</title>
+<link rel="icon" href="${FAVICON}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>${agreementCss}</style></head><body>
+${agreementBody(lang, { switchHref: lang === 'es' ? '/en/agreement/' : '/acuerdo/' })}
+</body></html>`);
+}
+if (existsSync(join(root, 'src/og.png'))) copyFileSync(join(root, 'src/og.png'), join(dist, 'og.png'));
 
 // Single self-contained file: both languages, toggle with the nav button.
 // Each language runs its own copy of app.js scoped to its own container.
