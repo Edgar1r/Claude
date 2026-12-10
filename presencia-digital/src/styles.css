@@ -192,3 +192,10 @@ footer{padding:32px 0 120px;text-align:center;font-size:14px;color:var(--muted)}
 .trust .tick,.hero .tick{color:var(--green)}
 @media (max-width:560px){.hero{padding:48px 0 48px}}
 .was{color:var(--muted);font-size:16px}
+
+/* real-search proof in ads section */
+.adproof{display:flex;flex-direction:column;gap:14px;margin:8px 0}
+.adproof h3{font-size:26px;letter-spacing:-0.01em}
+.adproof .result{font-size:16px}
+.adproof .sp{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.callout{margin-top:10px;font-weight:700;color:var(--green);font-size:16px}

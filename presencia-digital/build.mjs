@@ -261,6 +261,19 @@ function page(t, { ids, prefix }) {
   <div class="head"><div class="eyebrow">${t.ads.eyebrow}</div><h2>${esc(t.ads.title)}</h2></div>
   <div style="display:flex;flex-direction:column;gap:16px;font-size:19px;line-height:1.6">
     ${t.ads.qa.map(([q, a]) => `<p><strong>${esc(q)}</strong> ${esc(a)}</p>`).join('')}
+    <div class="adproof">
+      <h3>${esc(t.ads.proof.title)}</h3>
+      <div class="card" style="padding:20px;gap:12px">
+        <div class="search">${esc(t.ads.proof.query)}</div>
+        ${t.ads.proof.results.map(([n, r, c, sp, hi]) => `<div class="result${hi ? ' result-win' : ''}">
+          ${sp ? `<div class="sp">${t.ads.proof.sponsored}</div>` : ''}
+          <b>${esc(n)}</b><div>${r} <span class="stars" aria-hidden="true">★</span> (${c} ${t.ads.proof.reviews})</div>
+          ${sp ? `<div class="chips" style="margin-top:8px"><span class="pill pill-soft">${t.ads.proof.btns[0]}</span><span class="pill pill-soft">${t.ads.proof.btns[1]}</span></div>` : ''}
+          ${hi ? `<div class="callout">← ${esc(t.ads.proof.callout)}</div>` : ''}
+        </div>`).join('')}
+      </div>
+      <p class="fine" style="text-align:left">${esc(t.ads.proof.caption)}</p>
+    </div>
     <div class="card" style="padding:20px 24px"><p><strong>${t.ads.adviceLabel}</strong> ${esc(t.ads.advice)}</p></div>
     <p class="muted" style="font-size:16px">${esc(t.ads.note)}</p>
   </div>
