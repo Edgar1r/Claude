@@ -517,7 +517,8 @@ document.querySelectorAll('[data-switch]').forEach(function(a){a.addEventListene
   document.documentElement.lang=toEn?'en':'es';window.scrollTo(0,0);});});
 </script>
 </body></html>`;
-  write('single.html', single);
+  mkdirSync(join(root, 'preview'), { recursive: true });
+  writeFileSync(join(root, 'preview/single.html'), single);
 }
 
 console.log('Built →', dist);

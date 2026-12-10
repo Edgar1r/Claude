@@ -18,5 +18,5 @@ export const config = {
   email: '',
 
   // Your live domain, e.g. 'https://presenciadigital.com'. Used for SEO tags.
-  siteUrl: '',
+  siteUrl: 'https://presenciadigital-houston.netlify.app',
 };
