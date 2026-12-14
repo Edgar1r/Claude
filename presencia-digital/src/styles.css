@@ -237,3 +237,35 @@ footer{padding:32px 0 120px;text-align:center;font-size:14px;color:var(--muted)}
 .ph-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ph-btns .pill{padding:6px 12px;font-size:13px}
 @media (max-width:860px){.demo{grid-template-columns:1fr;gap:28px}.demo-copy{text-align:center;align-items:center}.demo-tabs{justify-content:center}.demo-copy .fine{text-align:center!important}.demo-pause{align-self:center}}
 @media (max-width:380px){.phone{width:300px;height:600px}}
+
+/* section tones: each section gets its own color so the page is easy to scan */
+.tone-hero{background:linear-gradient(180deg,#DBEAFE 0%,#EFF6FF 55%,#F2F3F5 100%)}
+.tone-white{background:#fff}
+.tone-sky{background:#E0F2FE} .tone-sky .eyebrow{color:#0369A1}
+.tone-mint{background:#DCFCE7} .tone-mint .eyebrow{color:#15803D}
+.tone-lav{background:#EDE9FE} .tone-lav .eyebrow{color:#6D28D9}
+.tone-peach{background:#FFEDD5} .tone-peach .eyebrow{color:#C2410C}
+.tone-gold{background:#FEF3C7} .tone-gold .eyebrow{color:#A16207}
+.tone-rose{background:#FFE4E6} .tone-rose .eyebrow{color:#BE123C}
+.tone-wa{background:#D1FAE5}
+.demo-sec.tone-lav{background:linear-gradient(180deg,#EDE9FE,#E0F2FE)}
+.tone-white .card-gray,.tone-white .faq details{background:var(--page)}
+.tone-peach .price-card{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tone-white .result,.tone-white .search{background:var(--page)}
+/* icon badge above each section title */
+.sec[data-ico]>.wrap>.head:first-child::before{content:var(--ico);display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#fff;font-size:32px;line-height:1;box-shadow:0 4px 14px rgba(11,37,69,.10)}
+.tone-white[data-ico]>.wrap>.head:first-child::before{background:var(--blue-soft)}
+.bg-navy[data-ico]>.wrap>.head:first-child::before{background:rgba(255,255,255,.12);box-shadow:none}
+/* bonuses inside packages */
+.bonus{background:#fff;border-radius:var(--r-lg);padding:32px;margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.bonus h3{font-size:26px}
+/* ads Q&A as cards */
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.qa .card{padding:22px;gap:6px;font-size:17px;line-height:1.5}
+.qa strong{font-size:20px;color:#BE123C}
+/* "see more" toggle */
+.more{margin-bottom:4px}
+.more summary{list-style:none;cursor:pointer;display:flex;justify-content:center;font-weight:600;color:var(--blue-ink);padding:12px;font-size:18px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:' ▾';white-space:pre}
+.more[open] summary::after{content:' ▴'}

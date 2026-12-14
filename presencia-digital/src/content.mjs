@@ -9,7 +9,7 @@ const pk = P.packages, mb = P.memberships, al = P.alacarte, off = P.bundleDiscou
 
 export const content = {
   es: {
-    lang: 'es',
+    lang: 'es', more: 'Ver más detalles',
     meta: {
       title: 'Presencia Digital | Página web y perfil de Google para tu negocio',
       description: `Tu página web y tu perfil de Google, listos en días. Para negocios locales en ${C.city}. Sin pagar nada hasta que tu página esté terminada.`,
@@ -236,7 +236,7 @@ export const content = {
   },
 
   en: {
-    lang: 'en',
+    lang: 'en', more: 'See more details',
     meta: {
       title: 'Presencia Digital | Website and Google profile for your business',
       description: `Your website and Google profile, ready in days. For local businesses in ${C.city}. You pay nothing until your website is finished.`,

@@ -58,7 +58,7 @@ function page(t, { ids, prefix }) {
 </div></header>
 
 <main id="${prefix}top">
-<section class="hero"><div class="wrap">
+<section class="hero tone-hero"><div class="wrap">
   <div class="eyebrow">${esc(t.hero.eyebrow)}</div>
   <h1>${esc(t.hero.title)}</h1>
   <p class="sub">${esc(t.hero.sub)}</p>
@@ -69,12 +69,12 @@ function page(t, { ids, prefix }) {
   <div class="trust">${t.hero.trust.map((x) => `<span>${tick} ${esc(x)}</span>`).join('')}</div>
 </div></section>
 
-<section class="sec bg-soft"><div class="wrap">
+<section class="sec tone-sky" data-ico style="--ico:'📍'"><div class="wrap">
   <div class="head"><h2>${esc(t.what.title)}</h2></div>
   <div class="grid">${t.what.items.map(([a, b, c]) => `<div class="card"><div class="step-num">${esc(a)}</div><h3 style="font-size:20px">${esc(b)}</h3><p class="muted">${esc(c)}</p></div>`).join('')}</div>
 </div></section>
 
-<section class="sec bg-gray"><div class="wrap">
+<section class="sec tone-white" data-ico style="--ico:'👀'"><div class="wrap">
   <div class="head"><h2>${esc(t.diff.title)}</h2><p>${esc(t.diff.sub)}</p></div>
   <div class="grid grid-2">
     <div style="display:flex;flex-direction:column;gap:14px">
@@ -104,7 +104,7 @@ function page(t, { ids, prefix }) {
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec tone-mint" data-ico style="--ico:'🏆'"><div class="wrap">
   <div class="head"><h2>${esc(t.proof.title)}</h2><p>${esc(t.proof.sub)}</p></div>
   <div class="grid grid-2">
     <div>
@@ -136,7 +136,7 @@ function page(t, { ids, prefix }) {
   <div class="strip">${t.proof.strip.map((s) => `<div>${tick} ${esc(s)}</div>`).join('')}</div>
 </div></section>
 
-<section class="sec demo-sec" id="${prefix}demo"><div class="wrap">
+<section class="sec demo-sec tone-lav" id="${prefix}demo"><div class="wrap">
   <div class="demo">
     <div class="demo-copy">
       <h2>${esc(t.trades.title)}</h2>
@@ -167,16 +167,7 @@ function page(t, { ids, prefix }) {
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="head"><h2>${esc(t.offer.title)}</h2><p>${esc(t.offer.sub)}</p></div>
-  <div class="grid grid-2">
-    <div class="card card-gray"><h3 style="font-size:24px">${esc(t.offer.gainTitle)}</h3><div class="checks">${t.offer.gain.map(check).join('')}</div></div>
-    <div class="card card-gray"><h3 style="font-size:24px">${esc(t.offer.easyTitle)}</h3><div class="checks">${t.offer.easy.map(check).join('')}</div></div>
-    <div class="card dark" style="flex-basis:100%;background:var(--navy);color:#fff"><h3 style="font-size:24px;color:var(--navy-accent)">${esc(t.offer.bonusTitle)}</h3><div class="checks">${t.offer.bonus.map((b) => check([b])).join('')}</div></div>
-  </div>
-</div></section>
-
-<section class="sec" id="${id('packages')}" style="padding-top:0"><div class="wrap">
+<section class="sec tone-peach" id="${id('packages')}" data-ico style="--ico:'💵'"><div class="wrap">
   <div class="head"><h2>${esc(t.packages.title)}</h2><p>${esc(t.packages.sub)}</p></div>
   <div class="grid">${t.packages.singles.map((c) => {
     const price = baseAmt[c.id];
@@ -207,6 +198,8 @@ function page(t, { ids, prefix }) {
     </article>`;
   }).join('')}</div>
 
+  <div class="bonus"><h3>🎁 ${esc(t.offer.bonusTitle)}</h3><div class="checks">${t.offer.bonus.map((b) => check([b])).join('')}</div></div>
+
   <div class="compare">
     <h3>${esc(t.packages.compareTitle)}</h3>
     <div class="grid">
@@ -217,7 +210,7 @@ function page(t, { ids, prefix }) {
   </div>
 </div></section>
 
-<section class="bg-navy sec"><div class="wrap">
+<section class="bg-navy sec" data-ico style="--ico:'🛠️'"><div class="wrap">
   <div class="head"><div class="eyebrow">${t.membership.eyebrow}</div><h2>${esc(t.membership.title)}</h2><p>${esc(t.membership.sub)}</p></div>
   <div class="grid">${t.membership.tiers.map((m) => `<article class="mem${m.featured ? ' featured' : ''}">
     <h3 style="font-size:26px">${esc(m.name)}</h3>
@@ -234,16 +227,16 @@ function page(t, { ids, prefix }) {
   <div class="nofee"><h3>${esc(t.membership.noFeeTitle)}</h3><p>${esc(t.membership.noFee)}</p></div>
 </div></section>
 
-<section class="sec" id="${id('referral')}"><div class="wrap">
+<section class="sec tone-gold" id="${id('referral')}" data-ico style="--ico:'🤝'"><div class="wrap">
   <div class="head"><div class="eyebrow">${t.referral.eyebrow}</div><h2>${esc(t.referral.title)}</h2><p>${esc(t.referral.sub)}</p></div>
-  <div class="grid">${t.referral.steps.map(([a, b], i) => `<div class="card card-gray">
+  <div class="grid">${t.referral.steps.map(([a, b], i) => `<div class="card">
     <div style="font-weight:700;font-size:44px;color:var(--green);line-height:1">${i + 1}</div>
     <h3 style="font-size:22px;letter-spacing:-0.01em">${esc(a)}</h3><p class="muted">${esc(b)}</p></div>`).join('')}</div>
   <div class="card card-line checks" style="margin-top:20px">${t.referral.rules.map((r) => `<div class="check">${tick}<div>${esc(r)}</div></div>`).join('')}</div>
   <div class="btns" style="margin-top:28px"><a class="btn btn-wa" href="${wa(t.referral.waText)}" target="_blank" rel="noopener">${esc(t.referral.cta)}</a></div>
 </div></section>
 
-<section class="sec bg-soft" id="${id('quote')}"><div class="wrap">
+<section class="sec tone-sky" id="${id('quote')}" data-ico style="--ico:'🧮'"><div class="wrap">
   <div class="head"><div class="eyebrow">${t.quote.eyebrow}</div><h2>${esc(t.quote.title)}</h2><p>${esc(t.quote.sub)}</p></div>
   <div class="quote">
     <form class="q-panel" id="quote-form" onsubmit="return false">
@@ -271,17 +264,17 @@ function page(t, { ids, prefix }) {
   </div>
 </div></section>
 
-<section class="sec bg-soft"><div class="wrap narrow">
+<section class="sec tone-white" data-ico style="--ico:'📅'"><div class="wrap narrow">
   <div class="head"><div class="eyebrow">${t.crm.eyebrow}</div><h2>${esc(t.crm.title)}</h2><p>${esc(t.crm.sub)}</p></div>
-  <div class="card checks">${t.crm.items.map(check).join('')}</div>
+  <details class="more"><summary>${t.more}</summary><div class="card checks">${t.crm.items.map(check).join('')}</div></details>
   <div class="card dark" style="background:var(--navy);color:#fff;margin-top:20px"><h3 style="font-size:28px">${esc(t.crm.priceTitle)}</h3><p style="color:var(--navy-text)">${esc(t.crm.priceNote)}</p></div>
   <p class="muted center" style="margin-top:20px">${esc(t.crm.foot)}</p>
 </div></section>
 
-<section class="sec bg-gray"><div class="wrap narrow">
+<section class="sec tone-rose" data-ico style="--ico:'📢'"><div class="wrap narrow">
   <div class="head"><div class="eyebrow">${t.ads.eyebrow}</div><h2>${esc(t.ads.title)}</h2></div>
   <div style="display:flex;flex-direction:column;gap:16px;font-size:19px;line-height:1.6">
-    ${t.ads.qa.map(([q, a]) => `<p><strong>${esc(q)}</strong> ${esc(a)}</p>`).join('')}
+    <div class="qa">${t.ads.qa.map(([q, a]) => `<div class="card"><strong>${esc(q)}</strong><p>${esc(a)}</p></div>`).join('')}</div>
     <div class="adproof">
       <h3>${esc(t.ads.proof.title)}</h3>
       <div class="card" style="padding:20px;gap:12px">
@@ -300,26 +293,26 @@ function page(t, { ids, prefix }) {
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec tone-mint" data-ico style="--ico:'⚡'"><div class="wrap">
   <div class="head"><h2>${esc(t.process.title)}</h2></div>
   <div class="grid">${t.process.steps.map(([a, b], i) => `<div style="display:flex;flex-direction:column;gap:8px">
     <div style="font-weight:700;font-size:44px;color:var(--blue);line-height:1">${i + 1}</div>
     <h3 style="font-size:20px;letter-spacing:-0.01em">${esc(a)}</h3><p class="muted">${esc(b)}</p></div>`).join('')}</div>
-  <div class="card card-gray checks" style="margin-top:32px">${t.process.promises.map(([a, b]) => `<div class="check">${tick}<div><strong>${esc(a)}</strong> ${esc(b)}</div></div>`).join('')}</div>
+  <div class="card checks" style="margin-top:32px">${t.process.promises.map(([a, b]) => `<div class="check">${tick}<div><strong>${esc(a)}</strong> ${esc(b)}</div></div>`).join('')}</div>
 </div></section>
 
-<section class="sec bg-soft"><div class="wrap narrow">
+<section class="sec tone-lav" data-ico style="--ico:'❤️'"><div class="wrap narrow">
   <div class="head"><div class="eyebrow">${t.why.eyebrow}</div><h2>${esc(t.why.title)}</h2></div>
   <div class="card checks" style="font-size:19px">${t.why.items.map((x) => `<div class="check">${tick}<div>${esc(x)}</div></div>`).join('')}</div>
   <div class="head" style="margin:72px 0 0"><div class="eyebrow">${t.why.goalEyebrow}</div><h2>${esc(t.why.goalTitle)}</h2><p>${esc(t.why.goal)}</p><strong style="font-size:18px">${esc(C.owner)}</strong></div>
 </div></section>
 
-<section class="sec" id="${id('faq')}"><div class="wrap narrow">
+<section class="sec tone-white" id="${id('faq')}" data-ico style="--ico:'❓'"><div class="wrap narrow">
   <div class="head"><h2>${esc(t.faq.title)}</h2></div>
   <div class="faq">${t.faq.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 </div></section>
 
-<section class="sec bg-gray" id="${id('contact')}"><div class="wrap">
+<section class="sec tone-wa" id="${id('contact')}" data-ico style="--ico:'💬'"><div class="wrap">
   <div class="head"><h2>${esc(t.contact.title)}</h2><p>${esc(t.contact.sub)}</p></div>
   <div class="btns" style="margin-bottom:40px">
     <a class="btn btn-primary" href="tel:${C.phoneE164}">${esc(t.contact.call)}</a>
