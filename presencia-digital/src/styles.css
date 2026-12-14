@@ -269,3 +269,8 @@ footer{padding:32px 0 120px;text-align:center;font-size:14px;color:var(--muted)}
 .more summary::-webkit-details-marker{display:none}
 .more summary::after{content:' ▾';white-space:pre}
 .more[open] summary::after{content:' ▴'}
+/* agency price, crossed out, above our price */
+.agency{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:15px;color:var(--muted);margin-bottom:-10px}
+.agency s{font-size:22px;font-weight:600;color:#B91C1C;text-decoration-thickness:2px}
+.agency b{flex-basis:100%;font-size:14px;color:var(--green);background:var(--green-soft);border-radius:var(--pill);padding:3px 10px;width:max-content;flex-basis:auto}
+.bg-navy .agency{color:var(--navy-text)} .bg-navy .agency s{color:#FCA5A5} .bg-navy .agency b{background:rgba(74,222,128,.15);color:var(--green-bright)}

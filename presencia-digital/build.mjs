@@ -171,18 +171,20 @@ function page(t, { ids, prefix }) {
   <div class="head"><h2>${esc(t.packages.title)}</h2><p>${esc(t.packages.sub)}</p></div>
   <div class="grid">${t.packages.singles.map((c) => {
     const price = baseAmt[c.id];
-    const full = P.alacarte.webOneTime + P.alacarte.googleOnly;
     const care = c.id === 'webOnce' ? t.packages.noCare : t.packages.plusMonthly(c.id === 'googleOnly' ? P.alacarte.googleOnlyCare : P.memberships.cuidado);
     return `<article class="price-card${c.featured ? ' featured' : ''}">
       <div class="toprow"><div class="level">${c.level}</div>${c.featured ? `<div class="popular">${t.packages.save}</div>` : ''}</div>
       <h3>${esc(c.name)}</h3>
       <div class="tag">${esc(c.tag)}</div>
-      <div class="price"><strong>${$(price)}</strong><span>${t.packages.once}</span>${c.featured ? `<s class="was">${t.packages.was(full)}</s>` : ''}</div>
+      <div class="agency"><span>${t.packages.agency}</span> <s>${$(P.agency[c.id])}</s><b>${t.packages.saveAmt(P.agency[c.id] - price)}</b></div>
+      <div class="price"><strong>${$(price)}</strong><span>${t.packages.once}</span></div>
       <div class="monthly-hint">${care}</div>
       <div class="checks">${c.features.map(check).join('')}</div>
       <a class="btn ${c.featured ? 'btn-primary' : 'btn-dark'}" href="#${id('quote')}" data-pick="${c.id}">${esc(c.cta)}</a>
     </article>`;
   }).join('')}</div>
+
+  <p class="fine" style="margin-top:16px">${esc(t.packages.agencyNote)}</p>
 
   <div class="head" style="margin-top:72px"><h2 style="font-size:clamp(28px,4vw,40px)">${esc(t.packages.moreTitle)}</h2><p>${esc(t.packages.moreSub)}</p></div>
   <div class="grid grid-2">${t.packages.tiers.map((tier) => {
@@ -191,6 +193,7 @@ function page(t, { ids, prefix }) {
       <div class="toprow"><div class="level">${tier.level}</div></div>
       <h3>${esc(tier.name)}</h3>
       <div class="tag">${esc(tier.tag)}</div>
+      <div class="agency"><span>${t.packages.agency}</span> <s>${$(P.agency[tier.id])}</s><b>${t.packages.saveAmt(P.agency[tier.id] - pk.setup)}</b></div>
       <div class="price"><strong>${$(pk.setup)}</strong><span>${t.packages.once}</span></div>
       <div class="monthly-hint">${t.packages.plusMonthly(P.memberships[pk.membership])}</div>
       <div class="checks">${tier.features.map(check).join('')}</div>
@@ -214,10 +217,12 @@ function page(t, { ids, prefix }) {
   <div class="head"><div class="eyebrow">${t.membership.eyebrow}</div><h2>${esc(t.membership.title)}</h2><p>${esc(t.membership.sub)}</p></div>
   <div class="grid">${t.membership.tiers.map((m) => `<article class="mem${m.featured ? ' featured' : ''}">
     <h3 style="font-size:26px">${esc(m.name)}</h3>
+    <div class="agency"><span>${t.packages.agency}</span> <s>${$(P.agency[m.id === 'cuidado' ? 'cuidado' : m.id + 'Mem'])}${t.quote.perMonth}</s><b>${t.packages.saveAmt(P.agency[m.id === 'cuidado' ? 'cuidado' : m.id + 'Mem'] - P.memberships[m.id])}${t.quote.perMonth}</b></div>
     <div class="price"><strong>${$(P.memberships[m.id])}</strong><span>${t.membership.perMonth}</span></div>
     <div class="goes" style="font-size:15px">${t.membership.goesWith(m.pkg)}</div>
     <div class="checks">${m.features.map(check).join('')}</div>
   </article>`).join('')}</div>
+  <p class="fine" style="margin-top:16px;color:var(--navy-text)">${esc(t.packages.agencyNote)}</p>
   <h3 style="font-size:26px;margin:48px 0 20px;text-align:center">${esc(t.membership.extrasTitle)}</h3>
   <div class="grid">${t.membership.extras.map((x) => `<div class="mem" style="gap:8px">
     <strong style="font-size:20px">${esc(x.name)}</strong>

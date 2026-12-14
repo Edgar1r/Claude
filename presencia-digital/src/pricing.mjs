@@ -32,6 +32,8 @@ export const pricing = {
     crecimiento: 99,
     dominio:     199,
   },
+  // Typical starting prices at US agencies, shown crossed out next to ours. Keep these conservative.
+  agency: { webOnce: 1500, googleOnly: 400, arranque: 1900, crecimiento: 2500, dominio: 3500, cuidado: 150, crecimientoMem: 300, dominioMem: 500 },
   agencyRange: { low: 500, high: 1500 },
 };
 

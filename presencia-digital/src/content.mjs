@@ -94,7 +94,7 @@ export const content = {
       sub: 'Escoge tu página web, tu perfil de Google, o los dos juntos y ahorra. Pagas cuando tu página esté terminada.',
       once: 'una sola vez', popular: 'La más elegida', plusMonthly: (n) => `Cuidado mensual opcional: ${$(n)}/mes`,
       noCare: 'Sin mensualidad. Tú la manejas.',
-      save: `Ahorras ${$(off)}`, was: (n) => `Antes ${$(n)}`,
+      save: `Ahorras ${$(off)}`, was: (n) => `Antes ${$(n)}`, agency: 'Agencias cobran desde', saveAmt: (n) => `Ahorras ${$(n)}`, agencyNote: '* Precio típico de agencias en EE. UU. Los precios varían por agencia.',
       singles: [
         { id: 'webOnce', level: 'PÁGINA WEB', name: 'Solo página web', tag: 'Tu tarjeta de presentación en internet.', cta: 'Quiero mi página',
           features: [['Página de hasta 5 secciones', 'Ahí ven tu trabajo y confían en ti.'], ['Se ve bien en el celular', 'La mayoría te va a ver desde su teléfono.'], ['Botón para llamar o escribir', 'Un toque y ya te están contactando.'], ['Lista en 2 a 3 días hábiles']] },
@@ -321,7 +321,7 @@ export const content = {
       sub: 'Pick your website, your Google profile, or both together and save. You pay when your website is finished.',
       once: 'one time', popular: 'Most popular', plusMonthly: (n) => `Optional monthly care: ${$(n)}/mo`,
       noCare: 'No monthly fee. You manage it.',
-      save: `You save ${$(off)}`, was: (n) => `Was ${$(n)}`,
+      save: `You save ${$(off)}`, was: (n) => `Was ${$(n)}`, agency: 'Agencies charge from', saveAmt: (n) => `You save ${$(n)}`, agencyNote: '* Typical US agency pricing. Prices vary by agency.',
       singles: [
         { id: 'webOnce', level: 'WEBSITE', name: 'Website only', tag: 'Your business card on the internet.', cta: 'I want my website',
           features: [['Website with up to 5 sections', 'Where they see your work and trust you.'], ['Looks great on a phone', 'Most people will see you from their phone.'], ['Call and message button', "One tap and they're contacting you."], ['Ready in 2 to 3 business days']] },
