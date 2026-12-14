@@ -108,6 +108,7 @@ const ES = {
   "ft.s2": "Leños de gas e insertos",
   "ft.s3": "Limpieza de ductos de secadora",
   "ft.s4": "Limpieza y reparación de canaletas",
+  "wa.label": "Escríbanos",
   "mb.call": "Llamar",
   "mb.text": "Mensaje",
   "mb.quote": "Cotizar",
@@ -135,6 +136,14 @@ function setLang(lang) {
     toggle.setAttribute("aria-label", lang === "es" ? "View in English" : "Ver en español");
   }
   if (formLang) formLang.value = lang;
+  const wa = document.getElementById("waBtn");
+  if (wa) {
+    const msg = lang === "es"
+      ? "Hola, me gustaría una cotización de The Texan Cleaner."
+      : "Hi, I'd like a quote from The Texan Cleaner.";
+    wa.href = "https://wa.me/12818537564?text=" + encodeURIComponent(msg);
+    wa.setAttribute("aria-label", lang === "es" ? "Escríbanos por WhatsApp" : "Chat with us on WhatsApp");
+  }
   try { localStorage.setItem("ttc-lang", lang); } catch (e) {}
 }
 
