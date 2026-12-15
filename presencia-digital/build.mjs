@@ -112,9 +112,9 @@ function page(t, { ids, prefix }) {
   <div class="grid grid-2">
     <div>
       <div class="mock">
-        <div class="mock-bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span class="url">blitzwc.com</span></div>
+        <div class="mock-bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span class="url">🔒 ${esc(t.proof.urlLabel)}</span></div>
         <div class="mock-body">
-          <div style="font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--blue-ink)">BLITZ WINDOW CLEANING</div>
+          <div style="font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--blue-ink);text-transform:uppercase">${esc(t.proof.bizName)}</div>
           <div style="font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-0.02em">Crystal Clear Windows. <span style="color:var(--blue-ink)">Done Right.</span></div>
           <div class="muted">${esc(t.proof.tagline)}</div>
           <div class="chips">${t.proof.services.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
@@ -126,7 +126,7 @@ function page(t, { ids, prefix }) {
     </div>
     <div>
       <div class="mock" style="padding:28px;display:flex;flex-direction:column;gap:12px">
-        <div style="font-weight:700;font-size:26px;letter-spacing:-0.01em">Blitz Window Cleaning</div>
+        <div style="font-weight:700;font-size:26px;letter-spacing:-0.01em">${esc(t.proof.bizName)}</div>
         <div><strong>5.0</strong> <span style="color:#F5A623;letter-spacing:2px">★★★★★</span> <span class="muted">${esc(t.proof.gbpReviews)}</span></div>
         <div class="muted">${esc(t.proof.gbpServices)}</div>
         <div>${tick} ${esc(t.proof.gbpArea)}</div>
