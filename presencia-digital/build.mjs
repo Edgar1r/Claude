@@ -361,7 +361,7 @@ function head(t, { inlineAssets, path, alt }) {
   const url = C.siteUrl ? C.siteUrl.replace(/\/$/, '') : '';
   const ld = {
     '@context': 'https://schema.org', '@type': 'ProfessionalService',
-    name: C.brand, founder: C.owner, telephone: C.phoneE164, areaServed: C.city,
+    name: C.brand, telephone: C.phoneE164, areaServed: C.city,
     description: t.meta.description, ...(url ? { url: url + path } : {}),
   };
   return `<!DOCTYPE html>
