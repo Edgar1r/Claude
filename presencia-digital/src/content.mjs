@@ -16,7 +16,7 @@ export const content = {
     },
     nav: { packages: 'Paquetes', quote: 'Cotizador', faq: 'Preguntas', contact: 'Contacto', switchLabel: 'English', switchHref: '/en/' },
     hero: {
-      eyebrow: `Presencia Digital · por ${C.owner}`,
+      eyebrow: `Páginas web y Google · ${C.city}`,
       title: 'Que tus clientes te encuentren.',
       sub: 'Tu página web y tu perfil de Google, listos en días. Sin pagar nada hasta que tu página esté terminada.',
       cta: 'Ver paquetes',
@@ -243,7 +243,7 @@ export const content = {
     },
     nav: { packages: 'Packages', quote: 'Pricing', faq: 'FAQ', contact: 'Contact', switchLabel: 'Español', switchHref: '/' },
     hero: {
-      eyebrow: `Presencia Digital · by ${C.owner}`,
+      eyebrow: `Websites and Google · ${C.city}`,
       title: 'Get found by your customers.',
       sub: 'Your website and Google profile, ready in days. You pay nothing until your website is finished.',
       cta: 'See packages',
