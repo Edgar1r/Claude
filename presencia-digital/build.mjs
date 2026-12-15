@@ -58,7 +58,8 @@ function page(t, { ids, prefix }) {
 </div></header>
 
 <main id="${prefix}top">
-<section class="hero tone-hero"><div class="wrap">
+<section class="hero hero-dark">${HERO_BG}<div class="wrap hero-grid">
+  <div class="hero-copy">
   <div class="eyebrow">${esc(t.hero.eyebrow)}</div>
   <h1>${esc(t.hero.title)}</h1>
   <p class="sub">${esc(t.hero.sub)}</p>
@@ -67,6 +68,8 @@ function page(t, { ids, prefix }) {
     <a class="btn btn-wa" href="${wa(t.contact.waText)}" target="_blank" rel="noopener">${esc(t.hero.cta2)}</a>
   </div>
   <div class="trust">${t.hero.trust.map((x) => `<span>${tick} ${esc(x)}</span>`).join('')}</div>
+  </div>
+  ${HERO_ART}
 </div></section>
 
 <section class="sec tone-sky" data-ico style="--ico:'📍'"><div class="wrap">
@@ -390,6 +393,21 @@ ${inlineAssets ? `<style>${css}</style>` : `<link rel="stylesheet" href="/styles
 </head>`;
 }
 
+// Big animated logo for the hero: pin drops, check draws, ripples keep pulsing.
+const HERO_ART = `<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 100 100">
+<defs><linearGradient id="hpin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B9BFF"/><stop offset="1" stop-color="#0060DF"/></linearGradient>
+<linearGradient id="hshine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse class="h-rp" cx="50" cy="84" rx="15" ry="4" fill="none" stroke="#60A5FA" stroke-width="1"/>
+<ellipse class="h-rp h-rp2" cx="50" cy="84" rx="15" ry="4" fill="none" stroke="#60A5FA" stroke-width="1"/>
+<ellipse class="h-rp h-rp3" cx="50" cy="84" rx="15" ry="4" fill="none" stroke="#60A5FA" stroke-width="1"/>
+<ellipse class="h-sh" cx="50" cy="84" rx="11" ry="2.8" fill="#000" opacity=".4"/>
+<g class="h-pin"><path d="M50 14C35.6 14 24 25.4 24 39.6 24 58.4 50 82 50 82S76 58.4 76 39.6C76 25.4 64.4 14 50 14Z" fill="url(#hpin)"/>
+<path d="M50 14C35.6 14 24 25.4 24 39.6 24 46 27 52.5 31 58.5 C30 44 38 26 58 15.4 55.4 14.5 52.8 14 50 14Z" fill="url(#hshine)"/>
+<circle cx="50" cy="39.5" r="14.5" fill="#fff"/>
+<path class="h-check" d="M43 40l5 5 9.2-9.8" fill="none" stroke="#16A34A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g>
+</svg></div>`;
+// Faint map grid + drifting glow behind the hero.
+const HERO_BG = `<div class="hero-bg" aria-hidden="true"><i class="hb-glow"></i><i class="hb-dot" style="left:12%;top:22%"></i><i class="hb-dot" style="left:84%;top:18%;animation-delay:1.2s"></i><i class="hb-dot" style="left:70%;top:78%;animation-delay:2.1s"></i><i class="hb-dot" style="left:20%;top:80%;animation-delay:.6s"></i></div>`;
 // Logo mark (option A: map pin + check). Source files live in brand/.
 const MARK = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='pdbg' cx='50%' cy='38%' r='70%'><stop offset='0' stop-color='#1B4C8C'/><stop offset='1' stop-color='#0B2545'/></radialGradient><linearGradient id='pdpin' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3B9BFF'/><stop offset='1' stop-color='#0060DF'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(#pdbg)'/><ellipse cx='50' cy='84' rx='11' ry='2.8' fill='#000' opacity='.35'/><g class='pd-pin'><path d='M50 14C35.6 14 24 25.4 24 39.6 24 58.4 50 82 50 82S76 58.4 76 39.6C76 25.4 64.4 14 50 14Z' fill='url(#pdpin)'/><circle cx='50' cy='39.5' r='14.5' fill='#fff'/><path class='pd-check' d='M43 40l5 5 9.2-9.8' fill='none' stroke='#16A34A' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round' pathLength='1'/></g></svg>";
 const FAVICON = "data:image/svg+xml," + encodeURIComponent(MARK);
