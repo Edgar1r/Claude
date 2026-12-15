@@ -312,7 +312,7 @@ function page(t, { ids, prefix }) {
 <section class="sec tone-lav" data-ico style="--ico:'❤️'"><div class="wrap narrow">
   <div class="head"><div class="eyebrow">${t.why.eyebrow}</div><h2>${esc(t.why.title)}</h2></div>
   <div class="card checks" style="font-size:19px">${t.why.items.map((x) => `<div class="check">${tick}<div>${esc(x)}</div></div>`).join('')}</div>
-  <div class="head" style="margin:72px 0 0"><div class="eyebrow">${t.why.goalEyebrow}</div><h2>${esc(t.why.goalTitle)}</h2><p>${esc(t.why.goal)}</p><strong style="font-size:18px">${esc(C.owner)}</strong></div>
+  <div class="head" style="margin:72px 0 0"><div class="eyebrow">${t.why.goalEyebrow}</div><h2>${esc(t.why.goalTitle)}</h2><p>${esc(t.why.goal)}</p></div>
 </div></section>
 
 <section class="sec tone-white" id="${id('faq')}" data-ico style="--ico:'❓'"><div class="wrap narrow">
