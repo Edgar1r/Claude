@@ -46,7 +46,7 @@ function page(t, { ids, prefix }) {
   return `
 <a class="skip" href="#${id('packages')}">${t.lang === 'es' ? 'Saltar a los paquetes' : 'Skip to packages'}</a>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#${prefix}top">Presencia<span> Digital</span></a>
+  <a class="logo" href="#${prefix}top">${MARK.replace("<svg ", "<svg class='pd-mark' width='32' height='32' aria-hidden='true' ")}<span class="lw">Presencia<span> Digital</span></span></a>
   <nav class="nav-links" aria-label="${t.lang === 'es' ? 'Principal' : 'Main'}">
     <a href="#${id('packages')}">${t.nav.packages}</a>
     <a href="#${id('referral')}">${t.lang === 'es' ? 'Referidos' : 'Referrals'}</a>
@@ -374,6 +374,7 @@ function head(t, { inlineAssets, path, alt }) {
 <meta name="theme-color" content="#0071E3">
 <meta property="og:locale" content="${t.lang === 'es' ? 'es_US' : 'en_US'}">
 <link rel="icon" href="${FAVICON}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${url ? `<meta property="og:image" content="${url}/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="${url}${path}">
@@ -389,7 +390,9 @@ ${inlineAssets ? `<style>${css}</style>` : `<link rel="stylesheet" href="/styles
 </head>`;
 }
 
-const FAVICON = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#0071E3'/><path d='M22 48V16h12a10 10 0 0 1 0 20h-6v12z M28 30h6a4 4 0 0 0 0-8h-6z' fill='#fff' fill-rule='evenodd'/></svg>");
+// Logo mark (option A: map pin + check). Source files live in brand/.
+const MARK = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='pdbg' cx='50%' cy='38%' r='70%'><stop offset='0' stop-color='#1B4C8C'/><stop offset='1' stop-color='#0B2545'/></radialGradient><linearGradient id='pdpin' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3B9BFF'/><stop offset='1' stop-color='#0060DF'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(#pdbg)'/><ellipse cx='50' cy='84' rx='11' ry='2.8' fill='#000' opacity='.35'/><g class='pd-pin'><path d='M50 14C35.6 14 24 25.4 24 39.6 24 58.4 50 82 50 82S76 58.4 76 39.6C76 25.4 64.4 14 50 14Z' fill='url(#pdpin)'/><circle cx='50' cy='39.5' r='14.5' fill='#fff'/><path class='pd-check' d='M43 40l5 5 9.2-9.8' fill='none' stroke='#16A34A' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round' pathLength='1'/></g></svg>";
+const FAVICON = "data:image/svg+xml," + encodeURIComponent(MARK);
 
 // Small drawn "photos" for the demo. Flat shapes, one per trade.
 function scene(kind, j) {
@@ -488,11 +491,13 @@ for (const lang of ['es', 'en']) {
 <meta name="robots" content="noindex">
 <title>${lang === 'es' ? 'Acuerdo de servicio' : 'Service agreement'} | Presencia Digital</title>
 <link rel="icon" href="${FAVICON}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>${agreementCss}</style></head><body>
 ${agreementBody(lang, { switchHref: lang === 'es' ? '/en/agreement/' : '/acuerdo/' })}
 </body></html>`);
 }
+if (existsSync(join(root, 'brand/apple-touch-icon.png'))) copyFileSync(join(root, 'brand/apple-touch-icon.png'), join(dist, 'apple-touch-icon.png'));
 if (existsSync(join(root, 'src/og.png'))) copyFileSync(join(root, 'src/og.png'), join(dist, 'og.png'));
 
 // Single self-contained file: both languages, toggle with the nav button.

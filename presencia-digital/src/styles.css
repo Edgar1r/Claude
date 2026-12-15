@@ -40,8 +40,17 @@ p{margin:0}
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(242,243,245,.88);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
-.logo{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:-0.01em}
-.logo span{color:var(--blue)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:-0.01em}
+.logo .lw span{color:var(--blue)}
+.pd-mark{display:block;flex:none}
+/* logo plays once on load: pin drops, check draws */
+.pd-mark .pd-pin{transform-box:fill-box;transform-origin:50% 100%;animation:pd-drop .8s cubic-bezier(.3,0,.3,1) .2s both}
+.pd-mark .pd-check{stroke-dasharray:1;stroke-dashoffset:1;animation:pd-draw .4s ease-out .85s forwards}
+.logo:hover .pd-pin{animation:pd-hop .5s ease}
+@keyframes pd-drop{0%{transform:translateY(-110%);opacity:0}45%{opacity:1}62%{transform:translateY(0) scale(1.1,.86)}78%{transform:translateY(-8%) scale(.97,1.04)}100%{transform:none}}
+@keyframes pd-draw{to{stroke-dashoffset:0}}
+@keyframes pd-hop{50%{transform:translateY(-10%)}}
+@media (prefers-reduced-motion:reduce){.pd-mark .pd-pin,.logo:hover .pd-pin{animation:none}.pd-mark .pd-check{animation:none;stroke-dashoffset:0}}
 .nav-links{display:flex;gap:22px;align-items:center}
 .nav-links a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
 .nav-links a:hover{color:var(--blue-ink)}
