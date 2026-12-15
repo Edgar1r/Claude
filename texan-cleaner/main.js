@@ -1,3 +1,4 @@
+document.documentElement.classList.add("js");
 // English <-> Spanish toggle. English lives in the HTML; Spanish lives here.
 const ES = {
   "skip": "Ir al contenido",
@@ -161,3 +162,20 @@ if (toggle) {
 
 const yr = document.getElementById("yr");
 if (yr) yr.textContent = new Date().getFullYear();
+
+// Scroll-in animation for service cards (staggered)
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const group = [...e.target.parentElement.children];
+      e.target.style.transitionDelay = (group.indexOf(e.target) * 90) + "ms";
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("in"));
+}

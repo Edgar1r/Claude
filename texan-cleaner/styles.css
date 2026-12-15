@@ -99,6 +99,43 @@ h4{font-size:1.15rem;font-weight:700}
 .card-cta p{color:#d7def0}
 .card-cta .btn{margin-top:auto}
 
+/* Services: color + motion */
+.services-sec{position:relative;overflow:hidden;background:
+  radial-gradient(600px 400px at 8% 12%,rgba(232,129,43,.14),transparent 70%),
+  radial-gradient(700px 450px at 95% 40%,rgba(31,58,120,.12),transparent 70%),
+  radial-gradient(500px 380px at 30% 95%,rgba(26,173,145,.10),transparent 70%),
+  linear-gradient(180deg,#fff8f1 0%,#f4f7ff 100%)}
+.services-sec h2{background:linear-gradient(90deg,var(--navy-dd),var(--navy) 45%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gt-emoji{font-size:1.5rem;display:inline-block;animation:float 3s ease-in-out infinite}
+.services-sec .card{--c:var(--orange);--c2:#ffd7b3;border:0;border-top:5px solid var(--c);box-shadow:0 6px 22px rgba(21,42,90,.08);position:relative;overflow:hidden}
+.services-sec .card::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--c2);opacity:.45;transition:transform .4s}
+.services-sec .card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 18px 40px rgba(21,42,90,.16)}
+.services-sec .card:hover::after{transform:scale(1.5)}
+.services-sec .card h4{position:relative;z-index:1;color:var(--navy-dd)}
+.services-sec .card p{position:relative;z-index:1}
+.services-sec .icon{width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,var(--c2),#fff);box-shadow:0 8px 18px color-mix(in srgb,var(--c) 30%,transparent);position:relative;z-index:1}
+.emoji{font-size:2.1rem;line-height:1;display:inline-block;transition:transform .3s}
+.services-sec .card:hover .emoji{animation:wiggle .6s ease}
+.services-sec .card.c-orange{--c:#e8812b;--c2:#ffd9b8}
+.services-sec .card.c-blue{--c:#2f6fed;--c2:#cfe0ff}
+.services-sec .card.c-purple{--c:#8b5cf6;--c2:#e5dcff}
+.services-sec .card.c-red{--c:#e5484d;--c2:#ffd6d6}
+.services-sec .card.c-teal{--c:#14a39a;--c2:#c8f2ee}
+.services-sec .card.c-amber{--c:#d99a0b;--c2:#ffecb8}
+.services-sec .card.c-green{--c:#22a35a;--c2:#cdf3dc}
+.services-sec .card-cta{border-top:0;background:linear-gradient(140deg,#ff9a3c 0%,#e8812b 35%,#1f3a78 100%);background-size:200% 200%;animation:shimmer 8s ease infinite}
+.services-sec .card-cta::after{background:#fff;opacity:.12}
+.services-sec .card-cta h4,.services-sec .card-cta p{color:#fff}
+.services-sec .card-cta .icon{background:rgba(255,255,255,.22);box-shadow:none}
+.services-sec .card-cta .btn{background:#fff;color:var(--orange-d);box-shadow:0 8px 20px rgba(0,0,0,.15);position:relative;z-index:1}
+@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-14deg) scale(1.2)}50%{transform:rotate(10deg) scale(1.2)}75%{transform:rotate(-6deg) scale(1.1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* Scroll reveal (only when JS is on) */
+.js .reveal{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
 /* Why */
 .why{background:var(--soft)}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -214,4 +251,4 @@ legend{font-weight:600;font-size:.93rem;color:var(--navy-dd);margin-bottom:8px}
   .brand img{width:52px}
   .quote-form{padding:20px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.wa-float::before{animation:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.js .reveal{opacity:1;transform:none}.wa-float::before{animation:none}}
