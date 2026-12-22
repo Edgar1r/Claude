@@ -74,38 +74,38 @@
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#191511;--sf:#34322d;--sf2:#2a2722;--gold:#c79e41;--gl:#e2bf76;--w:#f8f8f7;--m:#b0afac;--b:rgba(199,158,65,.18);--b2:rgba(199,158,65,.08)}
+:root{--bg:#ffffff;--bg2:#f7f5f0;--sf:#ffffff;--sf2:#f7f5f0;--gold:#c79e41;--gl:#d9b35c;--gd:#9a7300;--w:#1f1f1f;--m:#4a4a4a;--b:rgba(154,116,22,.30);--b2:rgba(154,116,22,.14);--gt:#80600f;--ink:#1a1610}
 body{font-family:system-ui,-apple-system,sans-serif;color:var(--w);background:var(--bg);line-height:1.6}
-a{color:var(--gl)}
-.nav{position:sticky;top:0;z-index:100;background:rgba(25,21,17,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--b2);padding:0 1.5rem;height:60px;display:flex;align-items:center;justify-content:space-between}
-.nb{font-size:15px;font-weight:700;color:var(--w);text-decoration:none}.nb span{color:var(--gold)}
-.ncta{background:var(--gold);color:var(--bg);border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
-.hero{background:linear-gradient(180deg,#1d1911,var(--bg));padding:4rem 1.5rem 3rem;text-align:center}
+a{color:var(--gt)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--b2);padding:0 1.5rem;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nb{font-size:15px;font-weight:700;color:var(--w);text-decoration:none}.nb span{color:var(--gt)}
+.ncta{background:var(--gold);color:var(--ink);border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.hero{background:linear-gradient(180deg,#f7f5f0,var(--bg));padding:4rem 1.5rem 3rem;text-align:center}
 .hero h1{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:-1px;line-height:1.1;margin-bottom:1rem}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hsub{color:rgba(248,248,247,.75);max-width:640px;margin:0 auto 1.5rem;font-size:16px}
+.hero h1 em{font-style:normal;color:var(--gt)}
+.hsub{color:#4a4a4a;max-width:640px;margin:0 auto 1.5rem;font-size:16px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btng{background:var(--gold);color:var(--bg);padding:13px 28px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none}
-.btno{border:1.5px solid rgba(255,255,255,.25);color:var(--w);padding:13px 24px;border-radius:10px;font-size:15px;text-decoration:none}
+.btng{background:var(--gold);color:var(--ink);padding:13px 28px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none}
+.btno{border:1.5px solid rgba(0,0,0,0.125);color:var(--w);padding:13px 24px;border-radius:10px;font-size:15px;text-decoration:none}
 .trust{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;font-size:13px;color:var(--m)}
 .wrap{max-width:860px;margin:0 auto;padding:0 1.5rem}
 section{padding:2.5rem 0}
 h2{font-size:24px;margin-bottom:1rem;letter-spacing:-.5px}
 .card{background:var(--sf2);border:1px solid var(--b2);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.svc h3{font-size:16px;margin-bottom:.4rem;color:var(--gl)}
+.svc h3{font-size:16px;margin-bottom:.4rem;color:var(--gt)}
 .svc p{font-size:14px;color:var(--m)}
 .zip{font-size:13px;color:var(--m);margin-top:.75rem;letter-spacing:.3px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:.6rem .5rem;border-bottom:1px solid var(--b2);text-align:left}
 th{color:var(--m);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
-.price{color:var(--gl);font-weight:700;white-space:nowrap}
+.price{color:var(--gt);font-weight:700;white-space:nowrap}
 .gbar{background:linear-gradient(90deg,rgba(199,158,65,.12),rgba(199,158,65,.04));border:1px solid var(--b);border-radius:14px;padding:1.25rem 1.5rem;text-align:center;font-size:15px}
-.faq-q{font-weight:600;margin-bottom:.3rem;color:var(--gl)}
-.faq-a{font-size:14px;color:rgba(248,248,247,.8);margin-bottom:1.1rem}
-.cta{text-align:center;background:#1d1911;border-top:1px solid var(--b2);padding:3rem 1.5rem}
+.faq-q{font-weight:600;margin-bottom:.3rem;color:var(--gt)}
+.faq-a{font-size:14px;color:#2e2e2e;margin-bottom:1.1rem}
+.cta{text-align:center;background:#f7f5f0;border-top:1px solid var(--b2);padding:3rem 1.5rem}
 .areas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.25rem}
-.chip{display:inline-block;background:var(--sf2);border:1px solid var(--b2);border-radius:999px;padding:.35rem .85rem;font-size:13px;color:var(--gl);text-decoration:none}
+.chip{display:inline-block;background:var(--sf2);border:1px solid var(--b2);border-radius:999px;padding:.35rem .85rem;font-size:13px;color:var(--gt);text-decoration:none}
 footer{border-top:1px solid var(--b2);padding:2rem 1.5rem;text-align:center;font-size:13px;color:var(--m)}
 footer a{color:var(--m)}
 </style>
@@ -130,7 +130,7 @@ footer a{color:var(--m)}
   <h2>Serving all of Sugar Land</h2>
   <div class="card">
     <p style="font-size:15px">We serve Sugar Land and Fort Bend homes with the same spot-free guarantee as everywhere else. From First Colony's established streets to Riverstone's newer builds, our water-fed poles handle tall windows safely and leave zero streaks. We regularly serve <strong>First Colony, Sweetwater, New Territory, Telfair, Riverstone, Greatwood, Avalon & Commonwealth</strong> — and everywhere in between.</p>
-    <p class="zip"><strong style="color:var(--gl)">ZIP codes we cover:</strong> 77478 · 77479 · 77496 · 77498</p>
+    <p class="zip"><strong style="color:var(--gt)">ZIP codes we cover:</strong> 77478 · 77479 · 77496 · 77498</p>
   </div>
 </section>
 
@@ -164,7 +164,7 @@ footer a{color:var(--m)}
       <tr><td>8,000 – 8,999 sqft</td><td class="price">starts at $695</td></tr>
       <tr><td>9,000+ sqft</td><td class="price">custom quote</td></tr>
     </table>
-    <p style="font-size:13px;color:var(--m);margin-top:.75rem">Most customers stay on a recurring plan — <strong style="color:var(--gl)">Quarterly, Tri-Annual, Bi-Annual, or Bi-Monthly</strong> — from $199/visit. Pay after each visit, cancel anytime. <a href="/#plans">See plans →</a></p>
+    <p style="font-size:13px;color:var(--m);margin-top:.75rem">Most customers stay on a recurring plan — <strong style="color:var(--gt)">Quarterly, Tri-Annual, Bi-Annual, or Bi-Monthly</strong> — from $199/visit. Pay after each visit, cancel anytime. <a href="/#plans">See plans →</a></p>
   </div>
   <div class="gbar">💎 <strong>Spot-free, or we come back free.</strong> That's our promise — every job, every time.</div>
 </section>
