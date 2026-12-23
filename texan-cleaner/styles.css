@@ -296,3 +296,46 @@ legend{font-weight:600;font-size:.93rem;color:var(--navy-dd);margin-bottom:8px}
 @media (max-width:600px){.rv-grid{grid-template-columns:1fr}.ba-slider{aspect-ratio:1/1}.tt-badge{font-size:.85rem}}
 .s45{background:linear-gradient(90deg,#f5a623 90%,#cfd6e2 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lang{white-space:nowrap;text-decoration:none}@media (max-width:540px){.lang{padding:.35em .65em;font-size:.85rem}}
+
+/* Top rating bar */
+.topbar{background:var(--navy-dd);color:#dbe3f3;font-size:.86rem}
+.topbar-row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:38px}
+.tb-rate{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.tb-rate b{color:#ffb067}
+.tb-stars{font-size:1rem;letter-spacing:2px}
+.tb-info{opacity:.85}
+@media (max-width:700px){.tb-info{display:none}.topbar-row{justify-content:center}}
+
+/* Live hero: moving fire photo, glow and embers */
+.hero.hero-live{position:relative;background:#0b0f1c;color:#fff;padding:96px 0 104px;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform-origin:60% 60%;animation:kenburns 26s ease-in-out infinite alternate;filter:saturate(1.15)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,26,.92) 0%,rgba(8,12,26,.78) 42%,rgba(8,12,26,.35) 100%),linear-gradient(0deg,rgba(8,12,26,.75),transparent 40%)}
+.hero-glow{position:absolute;left:35%;right:-10%;bottom:-20%;height:75%;background:radial-gradient(closest-side,rgba(255,140,40,.45),rgba(255,90,20,.12) 60%,transparent);mix-blend-mode:screen;animation:flicker 3.2s infinite}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@keyframes kenburns{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.18) translate(-2%,-2%)}}
+@keyframes flicker{0%,100%{opacity:.85}18%{opacity:.6}33%{opacity:1}52%{opacity:.7}71%{opacity:.95}86%{opacity:.65}}
+.hero-live h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero-live .lead{color:#d9e0ee}
+.hero-live .eyebrow{color:#ffb067}
+.hero-live .hero-points li{color:#fff}
+.hero-live .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7);color:#fff;backdrop-filter:blur(6px)}
+.hero-live .btn-ghost:hover{background:#fff;color:var(--navy)}
+.hero-proof{position:relative;display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:26px 26px 22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.35);max-width:420px;justify-self:end;transition:transform .2s}
+.hero-proof:hover{transform:translateY(-3px)}
+.hp-top{display:flex;align-items:center;gap:14px}
+.hp-num{font-family:Poppins,sans-serif;font-weight:800;font-size:3.2rem;line-height:1}
+.hp-stars{font-size:1.5rem;letter-spacing:3px}
+.hp-top small{color:#d9e0ee}
+.hero-proof blockquote{margin:18px 0 16px;font-size:1.02rem;line-height:1.5;color:#fff}
+.hero-proof cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:#ffc58f}
+.hp-badges{display:flex;flex-wrap:wrap;gap:8px}
+.hp-badges span{background:rgba(255,255,255,.14);border-radius:999px;padding:.35em .8em;font-size:.82rem;font-weight:600}
+.hp-logo{position:absolute;right:-18px;top:-26px;width:84px;border-radius:18px;background:#fff;padding:4px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+@media (max-width:820px){.hero.hero-live{padding:56px 0 64px}.hero-proof{justify-self:stretch;max-width:none}.hp-logo{width:64px;right:10px;top:-22px}.hero-bg::after{background:linear-gradient(180deg,rgba(8,12,26,.88),rgba(8,12,26,.75))}}
+@media (prefers-reduced-motion:reduce){.hero-bg img,.hero-glow{animation:none}#embers{display:none}}
+.rv-q{font-family:Georgia,serif;font-size:3.2rem;line-height:.6;color:var(--orange);height:24px}
+.rv-card blockquote{margin-top:6px}
+.rv-grid:not(.open) .rv-more{display:none}
+.rv-toggle{margin-top:24px}
+@media (max-width:480px){.topbar{font-size:.72rem}.tb-stars{font-size:.85rem;letter-spacing:1px}.tb-rate{gap:5px;white-space:nowrap}.topbar-row{min-height:32px;padding-left:10px;padding-right:10px}}

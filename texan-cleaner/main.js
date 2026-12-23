@@ -142,7 +142,14 @@ const ES = {
   "faq.q7": "¿Cuánto tiempo llevan haciendo esto?",
   "faq.a7": "7 años. Hoy somos un equipo de 9 y somos Top Pro de Thumbtack en 2025.",
   "faq.q8": "¿Cómo puedo pagar?",
-  "faq.a8": "Efectivo, cheque, tarjeta de crédito, Cash App o Zelle. Lo que le sea más fácil."
+  "faq.a8": "Efectivo, cheque, tarjeta de crédito, Cash App o Zelle. Lo que le sea más fácil.",
+  "tb.rate": "<b>4.5</b> en Thumbtack · 45 reseñas · Top Pro 2025",
+  "tb.info": "Abierto 7 días · 9am–8pm · Hablamos español",
+  "hp.count": "45 reseñas en Thumbtack",
+  "hp.b1": "🏆 Top Pro 2025",
+  "hp.b2": "🛡️ Antecedentes verificados",
+  "hp.b3": "📅 7 años",
+  "rv.morebtn": "Ver 6 reseñas más"
 };
 
 const nodes = document.querySelectorAll("[data-i18n]");
@@ -211,3 +218,50 @@ if (ba) {
   const r = ba.querySelector(".ba-range");
   r.addEventListener("input", () => ba.style.setProperty("--pos", r.value + "%"));
 }
+
+// Rising embers over the hero fire
+(function () {
+  const c = document.getElementById("embers");
+  if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = c.getContext("2d");
+  let w, h, dpr, parts = [];
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawn() {
+    return { x: w * (0.35 + Math.random() * 0.65), y: h + 10, r: 0.8 + Math.random() * 2.2,
+      vy: 0.4 + Math.random() * 1.1, vx: (Math.random() - 0.5) * 0.4, life: 0, max: 220 + Math.random() * 260,
+      hue: 18 + Math.random() * 25 };
+  }
+  size(); addEventListener("resize", size);
+  const count = innerWidth < 700 ? 28 : 60;
+  for (let i = 0; i < count; i++) { const p = spawn(); p.y = Math.random() * h; p.life = Math.random() * p.max; parts.push(p); }
+  let visible = true;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(c);
+  (function tick(t) {
+    if (visible) {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.life++; p.y -= p.vy; p.x += p.vx + Math.sin((p.life + p.r * 50) / 30) * 0.3;
+        const k = 1 - p.life / p.max;
+        if (k <= 0 || p.y < -10) Object.assign(p, spawn());
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue},100%,60%,${Math.max(k, 0) * 0.9})`;
+        ctx.shadowColor = `hsla(${p.hue},100%,55%,1)`; ctx.shadowBlur = 8;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// Reviews: show the rest
+const rvMore = document.getElementById("rvMore");
+if (rvMore) rvMore.addEventListener("click", () => {
+  const g = document.querySelector(".rv-grid");
+  g.classList.add("open");
+  g.querySelectorAll(".rv-more").forEach(el => el.classList.add("in"));
+  rvMore.remove();
+});
