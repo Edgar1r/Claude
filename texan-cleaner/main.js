@@ -185,8 +185,8 @@ function setLang(lang) {
   const wa = document.getElementById("waBtn");
   if (wa) {
     const msg = lang === "es"
-      ? "Hola, me gustaría una cotización de The Texan Cleaner."
-      : "Hi, I'd like a quote from The Texan Cleaner.";
+      ? "Hola, me gustaría una cotización de Cleaner Texan."
+      : "Hi, I'd like a quote from Cleaner Texan.";
     wa.href = "https://wa.me/12818537564?text=" + encodeURIComponent(msg);
     wa.setAttribute("aria-label", lang === "es" ? "Escríbanos por WhatsApp" : "Chat with us on WhatsApp");
   }
