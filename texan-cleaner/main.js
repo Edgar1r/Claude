@@ -150,7 +150,13 @@ const ES = {
   "hp.b2": "🛡️ Antecedentes verificados",
   "hp.b3": "📅 7 años",
   "rv.morebtn": "Ver 6 reseñas más",
-  "rv.yelp": "Véanos en Yelp"
+  "rv.yelp": "Véanos en Yelp",
+  "coin.tt": "Thumbtack<br>Verificado",
+  "coin.ttb": "Top Pro<br>2025",
+  "coin.y": "Reseñas<br>en Yelp",
+  "coin.yb": "Vea nuestras<br>reseñas",
+  "coin.b": "Antecedentes<br>Verificados",
+  "coin.bb": "Años de<br>experiencia"
 };
 
 const nodes = document.querySelectorAll("[data-i18n]");
@@ -266,3 +272,62 @@ if (rvMore) rvMore.addEventListener("click", () => {
   g.querySelectorAll(".rv-more").forEach(el => el.classList.add("in"));
   rvMore.remove();
 });
+
+// Live flames on the gas logs (hero background)
+(function () {
+  const c = document.getElementById("flames"), img = document.querySelector(".hero-bg img");
+  if (!c || !img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = c.getContext("2d"), IW = 1599, IH = 1200;
+  // burner line in photo pixels
+  const X0 = 360, X1 = 1270, BY = 790;
+  let w, h, sc, ox, oy, parts = [];
+  const sprites = [[255,250,220],[255,200,90],[255,130,30],[220,60,15],[110,170,255]].map(([r,g,b]) => {
+    const s = document.createElement("canvas"); s.width = s.height = 64; const x = s.getContext("2d");
+    const gr = x.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,`rgba(${r},${g},${b},1)`); gr.addColorStop(.4,`rgba(${r},${g},${b},.55)`); gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+    x.fillStyle = gr; x.fillRect(0,0,64,64); return s;
+  });
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    sc = Math.max(w/IW, h/IH); ox = (w - IW*sc)/2; oy = (h - IH*sc)/2;
+  }
+  function spawn(p) {
+    p = p || {};
+    const u = Math.random();
+    p.x = X0 + (X1-X0)*u + (Math.random()-.5)*30;
+    p.y = BY + Math.random()*20;
+    p.life = 0; p.max = 45 + Math.random()*70;
+    p.vy = 2.2 + Math.random()*3.2; p.vx = (Math.random()-.5)*.8;
+    p.r = 30 + Math.random()*40; p.seed = Math.random()*1000;
+    p.blue = Math.random() < .12;
+    return p;
+  }
+  size(); addEventListener("resize", size);
+  const N = innerWidth < 700 ? 160 : 320;
+  for (let i=0;i<N;i++){ const p=spawn(); p.life=Math.random()*p.max; parts.push(p); }
+  let vis = true; new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(c);
+  let t = 0;
+  (function tick() {
+    if (vis) {
+      t++;
+      ctx.clearRect(0,0,w,h);
+      ctx.globalCompositeOperation = "lighter";
+      for (const p of parts) {
+        p.life++;
+        const k = p.life/p.max;
+        if (k >= 1) { spawn(p); continue; }
+        p.y -= p.vy*(1+k*.6);
+        p.x += p.vx + Math.sin((t+p.seed)*.12)*1.4*k + Math.sin((t*.03)+p.x*.01)*.8;
+        const rad = p.r*(1-k*.75)*sc*1.35;
+        let spr;
+        if (p.blue && k < .25) spr = sprites[4];
+        else spr = sprites[k<.15?0:k<.4?1:k<.7?2:3];
+        ctx.globalAlpha = (k<.1? k*10 : 1-k) * .45;
+        ctx.drawImage(spr, ox + p.x*sc - rad, oy + p.y*sc - rad, rad*2, rad*2);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
