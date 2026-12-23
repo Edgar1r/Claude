@@ -123,7 +123,7 @@ const ES = {
   "nav.reviews": "Reseñas",
   "rv.eyebrow": "Reseñas",
   "rv.h2": "Lo que dicen los clientes en Houston",
-  "rv.sum": "45 reseñas en Thumbtack · Contratados 119 veces · Top Pro 2025 · También con reseñas en Yelp",
+  "rv.sum": "45 reseñas en Thumbtack · Contratados 119 veces · Top Pro 2025",
   "rv.hired": "Contratado en Thumbtack",
   "rv.note": "Reseñas reales, copiadas palabra por palabra de clientes en Thumbtack y Yelp. Los clientes las escribieron en inglés.",
   "rv.all": "Ver las 45 reseñas en Thumbtack",
@@ -143,21 +143,23 @@ const ES = {
   "faq.a7": "7 años. Hoy somos un equipo de 9 y somos Top Pro de Thumbtack en 2025.",
   "faq.q8": "¿Cómo puedo pagar?",
   "faq.a8": "Efectivo, cheque, tarjeta de crédito, Cash App o Zelle. Lo que le sea más fácil.",
-  "tb.rate": "<b>4.5</b> en Thumbtack · 45 reseñas · Top Pro 2025",
+  "tb.rate": "<b>4.5</b> Thumbtack (45) · <b>4.2</b> Yelp (59) · Top Pro 2025",
   "tb.info": "Abierto 7 días · 9am–8pm · Hablamos español",
   "hp.count": "45 reseñas en Thumbtack",
   "hp.b1": "🏆 Top Pro 2025",
   "hp.b2": "🛡️ Antecedentes verificados",
   "hp.b3": "📅 7 años",
   "rv.morebtn": "Ver 11 reseñas más",
-  "rv.yelp": "Véanos en Yelp",
+  "rv.yelp": "Ver las 59 reseñas en Yelp",
   "coin.tt": "Thumbtack<br>Verificado",
   "coin.ttb": "Top Pro<br>2025",
-  "coin.y": "Reseñas<br>en Yelp",
-  "coin.yb": "Vea nuestras<br>reseñas",
+  "coin.y": "Yelp<br>Reclamado ✓",
+  "coin.yb": "59 reseñas<br>en Yelp",
   "coin.b": "Antecedentes<br>Verificados",
   "coin.bb": "Años de<br>experiencia",
-  "rv.yelpby": "Reseña en Yelp"
+  "rv.yelpby": "Reseña en Yelp",
+  "hp.ycount": "59 reseñas en Yelp · Negocio reclamado",
+  "rv.ysum": "59 reseñas en Yelp · 100% de respuesta"
 };
 
 const nodes = document.querySelectorAll("[data-i18n]");
