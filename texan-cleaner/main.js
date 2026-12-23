@@ -123,9 +123,9 @@ const ES = {
   "nav.reviews": "Reseñas",
   "rv.eyebrow": "Reseñas",
   "rv.h2": "Lo que dicen los clientes en Houston",
-  "rv.sum": "45 reseñas en Thumbtack · Contratados 119 veces · Top Pro 2025",
+  "rv.sum": "45 reseñas en Thumbtack · Contratados 119 veces · Top Pro 2025 · También con reseñas en Yelp",
   "rv.hired": "Contratado en Thumbtack",
-  "rv.note": "Reseñas reales, copiadas palabra por palabra de clientes que nos contrataron en Thumbtack. Los clientes las escribieron en inglés.",
+  "rv.note": "Reseñas reales, copiadas palabra por palabra de clientes en Thumbtack y Yelp. Los clientes las escribieron en inglés.",
   "rv.all": "Ver las 45 reseñas en Thumbtack",
   "ab.eyebrow": "Quiénes somos",
   "ab.h2": "7 años cuidando hogares en Houston",
@@ -149,14 +149,15 @@ const ES = {
   "hp.b1": "🏆 Top Pro 2025",
   "hp.b2": "🛡️ Antecedentes verificados",
   "hp.b3": "📅 7 años",
-  "rv.morebtn": "Ver 6 reseñas más",
+  "rv.morebtn": "Ver 11 reseñas más",
   "rv.yelp": "Véanos en Yelp",
   "coin.tt": "Thumbtack<br>Verificado",
   "coin.ttb": "Top Pro<br>2025",
   "coin.y": "Reseñas<br>en Yelp",
   "coin.yb": "Vea nuestras<br>reseñas",
   "coin.b": "Antecedentes<br>Verificados",
-  "coin.bb": "Años de<br>experiencia"
+  "coin.bb": "Años de<br>experiencia",
+  "rv.yelpby": "Reseña en Yelp"
 };
 
 const nodes = document.querySelectorAll("[data-i18n]");
