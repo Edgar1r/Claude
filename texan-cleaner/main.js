@@ -1,5 +1,5 @@
 document.documentElement.classList.add("js");
-// English <-> Spanish toggle. English lives in the HTML; Spanish lives here.
+// Spanish strings. /es/index.html is built from these; the thank-you page uses them live.
 const ES = {
   "skip": "Ir al contenido",
   "nav.services": "Servicios",
@@ -16,28 +16,24 @@ const ES = {
   "work.6": "Lista para la temporada",
   "work.7": "Instalación de tapa de chimenea",
   "work.8": "Servicio de leños de gas",
-  "ba.bad": "Lo que encontramos",
-  "ba.good": "Lo que dejamos",
-  "ba.badcap": "Una corona desmoronada. Ladrillos sueltos, varilla expuesta y un conducto abierto que deja entrar la lluvia.",
-  "ba.goodcap": "Corona sellada y tapa nueva. El agua, los animales y las hojas se quedan afuera.",
   "nav.faq": "Preguntas",
   "nav.quote": "Cotización",
-  "hero.eyebrow": "Área de Houston · Abierto 7 días · 9am–8pm",
+  "hero.eyebrow": "Área de Houston · 7 años de experiencia · Abierto 7 días",
   "hero.h1": "Chimenea limpia. Casa segura. <span>Al estilo Texas.</span>",
   "hero.lead": "Limpieza de chimeneas, inspección y reparación de chimeneas y hogares, servicio de leños de gas, limpieza de ductos de secadora y canaletas. Una sola llamada para las partes de su casa que causan problemas serios cuando se olvidan.",
   "cta.call": "Llame al (281) 853-7564",
   "cta.quote": "Cotización gratis",
-  "hero.p1": "Abierto todos los días, incluso fines de semana",
+  "hero.p1": "Abierto todos los días, de 9am a 8pm, incluso fines de semana",
   "hero.p2": "Hablamos español",
   "hero.p3": "Chimenea, secadora y canaletas en una visita",
-  "strip.1a": "7 días",
-  "strip.1b": "a la semana, 9am–8pm",
-  "strip.2a": "7 ciudades",
-  "strip.2b": "en el área de Houston",
-  "strip.3a": "3 en 1",
-  "strip.3b": "chimenea, secadora, canaletas",
-  "strip.4a": "Español",
-  "strip.4b": "and English",
+  "strip.1a": "7 años",
+  "strip.1b": "de experiencia",
+  "strip.2a": "119 trabajos",
+  "strip.2b": "contratados en Thumbtack",
+  "strip.3a": "Top Pro",
+  "strip.3b": "en Thumbtack, 2025",
+  "strip.4a": "9 expertos",
+  "strip.4b": "en el equipo",
   "svc.eyebrow": "Lo que hacemos",
   "svc.h2": "Servicios pensados en una sola cosa: la seguridad de su hogar",
   "svc.g1": "Chimeneas y hogares",
@@ -46,7 +42,7 @@ const ES = {
   "svc.c2.t": "Inspección de chimenea y hogar",
   "svc.c2.d": "Revisión completa del hogar, regulador, conducto, corona y tapa. Le decimos claramente qué está bien, qué necesita atención y qué puede esperar.",
   "svc.c3.t": "Reparación de chimenea y hogar",
-  "svc.c3.d": "Coronas agrietadas, tapas dañadas, reguladores rotos, mortero gastado y desgaste del hogar. Arreglamos lo que deja entrar agua, animales y humo.",
+  "svc.c3.d": "Coronas agrietadas, tapas dañadas, reguladores rotos, mortero gastado y desgaste del hogar. Arreglamos lo que deja entrar agua, animales y humo, e instalamos tapas, cubiertas y puertas de vidrio nuevas.",
   "svc.c4.t": "Servicio de leños de gas e insertos",
   "svc.c4.d": "Inspección y reparación de leños de gas e insertos. ¿Piloto que falla, flama débil, olores raros o no prende? Encontramos la causa.",
   "svc.g2": "Ductos de secadora y canaletas",
@@ -115,7 +111,38 @@ const ES = {
   "mb.quote": "Cotizar",
   "thanks.h1": "¡Gracias! Recibimos su solicitud.",
   "thanks.p": "Le contactaremos pronto. ¿Lo necesita hoy? Llame o mande mensaje al (281) 853-7564.",
-  "thanks.back": "Volver al inicio"
+  "thanks.back": "Volver al inicio",
+  "hero.tt": "<b>4.5 en Thumbtack</b> · 45 reseñas · Top Pro 2025",
+  "ba.before": "Antes",
+  "ba.after": "Después",
+  "ba.note": "Mueva el control. Antes, una corona desmoronada y el conducto abierto; después, la corona sellada y una tapa nueva.",
+  "work.9": "Canaletas limpias",
+  "work.10": "Instalación de protector de canaletas",
+  "work.11": "Chimenea de leña quemando limpio",
+  "work.12": "Inserto de gas funcionando bien",
+  "nav.reviews": "Reseñas",
+  "rv.eyebrow": "Reseñas",
+  "rv.h2": "Lo que dicen los clientes en Houston",
+  "rv.sum": "45 reseñas en Thumbtack · Contratados 119 veces · Top Pro 2025",
+  "rv.hired": "Contratado en Thumbtack",
+  "rv.note": "Reseñas reales, copiadas palabra por palabra de clientes que nos contrataron en Thumbtack. Los clientes las escribieron en inglés.",
+  "rv.all": "Ver las 45 reseñas en Thumbtack",
+  "ab.eyebrow": "Quiénes somos",
+  "ab.h2": "7 años cuidando hogares en Houston",
+  "ab.p1": "Desde hace 7 años, Cesar Carballo y su equipo atienden a familias en Houston y sus alrededores. Nuestros 9 profesionales se mantienen al día con las técnicas, productos, equipo y normas de seguridad más recientes.",
+  "ab.p2": "Cuente con un trabajo bien hecho, comunicación clara y respeto por su casa. Le explicamos lo que encontramos antes de arreglar cualquier cosa.",
+  "ab.f1t": "Antecedentes verificados",
+  "ab.f1d": "Verificación de antecedentes del dueño hecha por Thumbtack",
+  "ab.f2t": "Top Pro de Thumbtack 2025",
+  "ab.f2d": "Entre los profesionales mejor calificados y más populares",
+  "ab.f3t": "Un equipo de 9",
+  "ab.f3d": "Para agendarle rápido, incluso fines de semana",
+  "ab.f4t": "Fácil de pagar",
+  "ab.f4d": "Efectivo, cheque, tarjeta de crédito, Cash App y Zelle",
+  "faq.q7": "¿Cuánto tiempo llevan haciendo esto?",
+  "faq.a7": "7 años. Hoy somos un equipo de 9 y somos Top Pro de Thumbtack en 2025.",
+  "faq.q8": "¿Cómo puedo pagar?",
+  "faq.a8": "Efectivo, cheque, tarjeta de crédito, Cash App o Zelle. Lo que le sea más fácil."
 };
 
 const nodes = document.querySelectorAll("[data-i18n]");
@@ -145,14 +172,12 @@ function setLang(lang) {
     wa.href = "https://wa.me/12818537564?text=" + encodeURIComponent(msg);
     wa.setAttribute("aria-label", lang === "es" ? "Escríbanos por WhatsApp" : "Chat with us on WhatsApp");
   }
-  try { localStorage.setItem("ttc-lang", lang); } catch (e) {}
 }
 
-let saved = null;
-try { saved = localStorage.getItem("ttc-lang"); } catch (e) {}
+// The English page lives at / and the Spanish page at /es/. Pages without their
+// own Spanish copy (the thank-you page) switch with ?lang=es.
 const params = new URLSearchParams(location.search);
-const initial = params.get("lang") || saved;
-if (initial === "es") setLang("es");
+if (params.get("lang") === "es" && document.documentElement.lang !== "es") setLang("es");
 
 if (toggle) {
   toggle.addEventListener("click", () => {
@@ -178,4 +203,11 @@ if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => io.observe(el));
 } else {
   revealEls.forEach((el) => el.classList.add("in"));
+}
+
+// Before / after slider
+const ba = document.getElementById("baSlider");
+if (ba) {
+  const r = ba.querySelector(".ba-range");
+  r.addEventListener("input", () => ba.style.setProperty("--pos", r.value + "%"));
 }
