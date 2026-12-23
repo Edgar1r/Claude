@@ -149,7 +149,8 @@ const ES = {
   "hp.b1": "🏆 Top Pro 2025",
   "hp.b2": "🛡️ Antecedentes verificados",
   "hp.b3": "📅 7 años",
-  "rv.morebtn": "Ver 6 reseñas más"
+  "rv.morebtn": "Ver 6 reseñas más",
+  "rv.yelp": "Véanos en Yelp"
 };
 
 const nodes = document.querySelectorAll("[data-i18n]");

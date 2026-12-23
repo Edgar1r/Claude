@@ -339,3 +339,8 @@ legend{font-weight:600;font-size:.93rem;color:var(--navy-dd);margin-bottom:8px}
 .rv-grid:not(.open) .rv-more{display:none}
 .rv-toggle{margin-top:24px}
 @media (max-width:480px){.topbar{font-size:.72rem}.tb-stars{font-size:.85rem;letter-spacing:1px}.tb-rate{gap:5px;white-space:nowrap}.topbar-row{min-height:32px;padding-left:10px;padding-right:10px}}
+
+.rv-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn-yelp{background:#d32323;color:#fff;border:2px solid #d32323}
+.btn-yelp:hover{background:#b01c1c;border-color:#b01c1c;color:#fff}
+.ft-social a{text-decoration:underline}
