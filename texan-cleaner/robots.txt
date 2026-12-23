@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cleanertexan.net/sitemap.xml
