@@ -18,7 +18,7 @@ const ES = {
   "work.8": "Servicio de leños de gas",
   "nav.faq": "Preguntas",
   "nav.quote": "Cotización",
-  "hero.eyebrow": "Área de Houston · 7 años de experiencia · Abierto 7 días",
+  "hero.eyebrow": "Área de Houston · 7 años · Más de 1,000 trabajos · Abierto 7 días",
   "hero.h1": "Chimenea limpia. Casa segura. <span>Al estilo Texas.</span>",
   "hero.lead": "Limpieza de chimeneas, inspección y reparación de chimeneas y hogares, servicio de leños de gas, limpieza de ductos de secadora y canaletas. Una sola llamada para las partes de su casa que causan problemas serios cuando se olvidan.",
   "cta.call": "Llame al (281) 853-7564",
@@ -28,8 +28,8 @@ const ES = {
   "hero.p3": "Chimenea, secadora y canaletas en una visita",
   "strip.1a": "7 años",
   "strip.1b": "de experiencia",
-  "strip.2a": "119 trabajos",
-  "strip.2b": "contratados en Thumbtack",
+  "strip.2a": "+1,000 trabajos",
+  "strip.2b": "hechos en Houston",
   "strip.3a": "Top Pro",
   "strip.3b": "en Thumbtack, 2025",
   "strip.4a": "9 expertos",
@@ -156,10 +156,11 @@ const ES = {
   "coin.y": "Yelp<br>Reclamado ✓",
   "coin.yb": "59 reseñas<br>en Yelp",
   "coin.b": "Antecedentes<br>Verificados",
-  "coin.bb": "Años de<br>experiencia",
+  "coin.bb": "Trabajos<br>hechos",
   "rv.yelpby": "Reseña en Yelp",
   "hp.ycount": "59 reseñas en Yelp · Negocio reclamado",
-  "rv.ysum": "59 reseñas en Yelp · 100% de respuesta"
+  "rv.ysum": "59 reseñas en Yelp · 100% de respuesta",
+  "hp.b4": "🔧 Más de 1,000 trabajos"
 };
 
 const nodes = document.querySelectorAll("[data-i18n]");

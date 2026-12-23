@@ -400,3 +400,4 @@ legend{font-weight:600;font-size:.93rem;color:var(--navy-dd);margin-bottom:8px}
 .hero-live .s42{background-image:linear-gradient(90deg,#f5a623 83%,rgba(255,255,255,.35) 83%)}
 .topbar .s45{background-image:linear-gradient(90deg,#f5a623 88%,rgba(255,255,255,.3) 88%)}
 .hp-top small{display:block;margin-top:2px}
+.coin-bg .coin-back b{font-size:1.15rem}
