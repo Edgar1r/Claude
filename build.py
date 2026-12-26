@@ -10,7 +10,7 @@ from pathlib import Path
 URL = os.environ.get("URL", "").rstrip("/").replace("http://", "https://")
 PHONE, TEL = "(281) 326-6120", "+12813266120"  # Flyra line, same as this area's Google profile
 EMAIL = "blitzwcc@gmail.com"
-FORM = "https://app.flyra.io/f/8ps6pzok"
+FORM = "https://app.flyra.io/f/5lplaadn"
 GOOGLE = "https://share.google/acWLEOP2lhD14fCjQ"
 MAIN = "https://blitzwc.com"
 ROOT = Path(__file__).parent
