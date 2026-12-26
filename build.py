@@ -8,7 +8,7 @@ import html, json, os, shutil
 from pathlib import Path
 
 URL = os.environ.get("URL", "").rstrip("/")
-PHONE, TEL = "(832) 827-8682", "+18328278682"
+PHONE, TEL = "(281) 326-6120", "+12813266120"  # Flyra line, same as this area's Google profile
 EMAIL = "blitzwcc@gmail.com"
 FORM = "https://app.flyra.io/f/8ps6pzok"
 GOOGLE = "https://share.google/acWLEOP2lhD14fCjQ"
@@ -91,7 +91,6 @@ def page(title, desc, path, p, body, area=None):
     canon = f'<link rel="canonical" href="{URL}/{path}"><meta property="og:url" content="{URL}/{path}"><meta property="og:image" content="{URL}/assets/pool-home.webp">' if URL else ""
     ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Blitz Window Cleaning",
           "telephone": TEL, "email": EMAIL, "url": f"{URL}/{path}" if URL else MAIN, "sameAs": [MAIN], "priceRange": "$$",
-          "address": {"@type": "PostalAddress", "addressLocality": "The Woodlands", "addressRegion": "TX", "addressCountry": "US"},
           "areaServed": [f'{a["name"]}, TX' for a in ([area] if area else AREAS)],
           "openingHours": "Mo-Sa 09:00-18:00"}
     links = "".join(f'<li><a href="{p}{a["slug"]}/">{a["name"]}</a></li>' for a in AREAS)
