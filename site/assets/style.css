@@ -96,7 +96,7 @@ details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:1.1rem 0;font-weight:700;font-size:1.12rem}
 details p{padding-bottom:1.3rem;color:var(--soft)}
 
-.quote iframe{display:block;width:100%;height:1180px;border:0;background:#fff;margin-top:2rem}
+.quote iframe{display:block;width:100%;height:1600px;border:0;background:#fff;margin-top:2rem}
 .quote .lead a{color:#fff}
 .foot{background:var(--night-deep);color:var(--on-dark);padding-block:3rem;font-size:.97rem}
 .foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
@@ -113,7 +113,7 @@ details p{padding-bottom:1.3rem;color:var(--soft)}
  .steps{gap:1.8rem}.services>img{max-height:420px}
  .compare{max-width:420px;width:100%}
  .foot .cols{grid-template-columns:1fr}
- .quote iframe{height:1760px}
+ .quote iframe{height:2240px}
  .top .call,.top .btn{display:none}
  .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:6;text-align:center;font-weight:700;padding-bottom:env(safe-area-inset-bottom);background:var(--night-deep)}
  .bar a{padding:1rem;text-decoration:none;color:#fff}.bar a:last-child{background:var(--gold);color:var(--night-deep)}
