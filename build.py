@@ -7,7 +7,7 @@ sitemap follow the domain automatically. Edit business details below.
 import html, json, os, shutil
 from pathlib import Path
 
-URL = os.environ.get("URL", "").rstrip("/")
+URL = os.environ.get("URL", "").rstrip("/").replace("http://", "https://")
 PHONE, TEL = "(281) 326-6120", "+12813266120"  # Flyra line, same as this area's Google profile
 EMAIL = "blitzwcc@gmail.com"
 FORM = "https://app.flyra.io/f/8ps6pzok"
