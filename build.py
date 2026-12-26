@@ -19,44 +19,44 @@ DIST = ROOT / "dist"
 # slug, name, one-liner, headline, photo, alt, intro paragraphs, focus heading, focus text, local question, answer
 AREAS = [
  dict(slug="river-oaks", name="River Oaks", line="Estate homes with tall windows and older glass",
-  h1="River Oaks window cleaning that respects the house", img="courtyard-home", alt="Large white home with arched windows and a stone courtyard",
+  h1="River Oaks window cleaning that respects the house", img="balcony-home", alt="Stone and stucco home with iron balconies and lantern lights",
   intro=["River Oaks homes come in every age. Some have original divided windows with dozens of small panes. Others have walls of new glass two stories tall. They should not be cleaned the same way.",
          "So we look first. Then we tell you which windows we will clean from the ground with pure water, and which ones need slow work by hand."],
   fh="Older and divided windows", ft="Small panes, old putty and leaded glass need care. Point them out when you ask for a quote. We check their condition before we give you a price, and we tell you if a window should be left alone.",
   q="Can you clean around formal gardens?", a="Yes. Our poles reach upper windows from the ground, so we do not need to set ladders in your flower beds. Show us anything delicate and we will work around it."),
  dict(slug="west-university-place", name="West University Place", line="Tall homes on snug lots, with tight side yards",
-  h1="Window cleaning in West U, even in the tight side yards", img="pole", alt="A water-fed pole cleaning tall narrow windows on a stucco home",
+  h1="Window cleaning in West U, even in the tight side yards", img="turret-home", alt="Tall stucco home with a round tower and narrow windows",
   intro=["In West U, homes often go up instead of out. That can leave two or three floors of windows above a narrow side yard, with the neighbor's fence right behind you.",
          "That is a hard place for a ladder. It is a good place for a water-fed pole. We stand on the ground and scrub the high glass from there."],
   fh="Third floors and narrow gaps", ft="Our carbon fiber poles reach third-story windows from the ground. Tell us about locked side gates, air conditioners or tight spots when you book, so we bring the right setup.",
   q="Will you block the street?", a="We bring one work setup and keep hoses out of the way of walkers and cars as best we can. If parking on your block is tight, tell us where you would like us."),
  dict(slug="bellaire", name="Bellaire", line="New builds, classic ranch homes, and lots of sprinklers",
-  h1="Bellaire window cleaning, from ranch homes to new builds", img="modern-home", alt="Modern white home with large dark-framed windows and a covered patio",
+  h1="Bellaire window cleaning, from ranch homes to new builds", img="living-room", alt="Bright living room with tall black-framed windows on both sides of a fireplace",
   intro=["Bellaire has one-story ranch homes next door to brand-new two-story builds. One might need an hour or two. The other might have a stairwell window nobody has touched since move-in.",
          "Our price follows the size of your home, so you can see where you stand before you ever call."],
   fh="Sprinkler spots on lower windows", ft="White, cloudy spots on low windows often come from sprinklers. Houston water leaves minerals behind when it dries. Regular cleaning keeps them from building up. Old, baked-on spots need a separate treatment, and we quote that by the window.",
   q="My house is newly built. Can you clean the windows?", a="Yes, but tell us it is new construction. Paint, stickers and dust take extra steps, so we look at the glass first and price it separately."),
  dict(slug="bunker-hill-village", name="Bunker Hill Village", line="Big lots, big trees, and pollen on everything",
-  h1="Bunker Hill Village window cleaning, under all those trees", img="pool-home", alt="Two-story home with a tile roof and a curved swimming pool",
+  h1="Bunker Hill Village window cleaning, under all those trees", img="driveway-shade", alt="Freshly washed driveway under a large shade tree",
   intro=["The trees are a big part of why people love Bunker Hill Village. They are also why your windows turn yellow every spring and your gutters fill up every fall.",
          "We can take care of both on the same visit. Clean glass, clear gutters, one crew."],
   fh="Pair your windows with your gutters", ft="Leaves and pine needles clog gutters, and water that spills over can end up on your windows and walls. We clear the gutters, flush the downspouts, then clean the glass.",
   q="When should I book if I have a lot of trees?", a="Late spring, after the heavy pollen, is a smart time for windows. Late fall, after the leaves drop, is a smart time for gutters. A plan covers the months in between."),
  dict(slug="piney-point-village", name="Piney Point Village", line="Large properties with pools, patios and guest houses",
-  h1="Piney Point Village window cleaning for the whole property", img="courtyard-home", alt="Large home seen across a stone patio with fire pit seating",
+  h1="Piney Point Village window cleaning for the whole property", img="garden-home", alt="Large two-story home with arched windows, a garden bed and a pool",
   intro=["A Piney Point property is often more than one building. There is the main house. Maybe a pool house. Maybe a guest house and a long stretch of patio doors.",
          "We quote it all together, so you deal with one crew and one price."],
   fh="Pool houses, patio doors and stone", ft="Tell us about every building with glass. We can also wash the pool deck, patio and stonework while we are there, so the view through the clean window is worth looking at.",
   q="My home is over 9,000 square feet. What will it cost?", a="Homes that size get a custom price. We count the windows, look at the access, and give you a flat number before any work starts."),
  dict(slug="hunters-creek-village", name="Hunters Creek Village", line="Wooded lots near the bayou, with shade and algae",
-  h1="Hunters Creek Village window cleaning for shady, wooded lots", img="stone-after", alt="Freshly washed flagstone patio surrounded by trees",
+  h1="Hunters Creek Village window cleaning for shady, wooded lots", img="pool-deck-after", alt="Freshly washed pool deck surrounded by trees and plants",
   intro=["Shade keeps a Hunters Creek home cool. It also keeps it damp. That is why you see green film on north walls, window frames and stone paths.",
          "We clean the glass and the frames, then we can wash off the green stuff around them too."],
   fh="Green walls, frames and patios", ft="Algae on stucco and siding should be washed gently, with low pressure. High pressure can damage it. We save the stronger wash for driveways and other hard surfaces that can take it.",
   q="How often should windows be cleaned under trees?", a="Many homes do well with a visit every three or four months. If yours sits under heavy tree cover, every three months keeps pollen and film from building up."),
 ]
 # Image pixel sizes, so pages do not jump while loading
-SIZES = {'courtyard-home': (1100, 825), 'glass-doors': (1100, 825), 'modern-home': (1100, 825), 'pole': (825, 1100), 'pool-home': (1100, 825), 'shield': (200, 221), 'stone-after': (825, 1100), 'stone-before': (825, 1100), 'stucco-after': (526, 740), 'stucco-before': (526, 740), 'word-dark': (620, 138), 'word-light': (620, 138)}
+SIZES = {'balcony-home': (605, 928), 'driveway-after': (718, 1010), 'driveway-before': (718, 1010), 'driveway-shade': (808, 1070), 'garden-home': (1500, 1125), 'living-room': (1152, 864), 'pool-deck-after': (1200, 899), 'pool-deck-before': (800, 599), 'shield': (200, 221), 'turret-home': (810, 985), 'word-dark': (620, 138), 'word-light': (620, 138)}
 
 TIERS = [("Under 2,500", 275), ("2,500 to 3,499", 295), ("3,500 to 4,999", 395),
          ("5,000 to 6,499", 495), ("6,500 to 7,999", 595), ("8,000 to 8,999", 695)]
@@ -66,7 +66,6 @@ FAQS = [
  ("Do you use ladders on my house?", "For outside windows, we work from the ground with long poles that carry purified water. No ladders leaning on your walls or gutters."),
  ("What if it rains the next day?", "Light rain is fine. We use pure water and no soap, so there is no film for rain to stick to. If a big storm is coming, we move your visit at no charge."),
  ("What does the guarantee cover?", "If you see a spot or streak within 14 days, call us. We come back and clean it again for free."),
- ("Are you insured?", "Yes. We carry $1 million in liability coverage."),
  ("Do I have to sign a contract?", "No. Plans have no contract, and you pay after each visit."),
 ]
 
@@ -88,7 +87,7 @@ def price_table():
             '<p class=note>Starting prices for outside windows. Adding the inside costs about 65% more. We confirm your final price for free before we start.</p><p class=offer><strong>First clean with us?</strong> We clean your screens and tracks for free.</p>')
 
 def page(title, desc, path, p, body, area=None):
-    canon = f'<link rel="canonical" href="{URL}/{path}"><meta property="og:url" content="{URL}/{path}"><meta property="og:image" content="{URL}/assets/pool-home.webp">' if URL else ""
+    canon = f'<link rel="canonical" href="{URL}/{path}"><meta property="og:url" content="{URL}/{path}"><meta property="og:image" content="{URL}/assets/garden-home.webp">' if URL else ""
     ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Blitz Exterior Cleaning",
           "telephone": TEL, "email": EMAIL, "url": f"{URL}/{path}" if URL else MAIN, "sameAs": [MAIN], "priceRange": "$$",
           "areaServed": [f'{a["name"]}, TX' for a in ([area] if area else AREAS)],
@@ -132,16 +131,17 @@ def home():
     return f"""
 <section class="hero"><div class="wrap">
 <div><h1>Spot-free windows in River Oaks, West U, Bellaire and the Villages</h1>
-<p class="lead">Your local Blitz technician cleans the outside glass with purified water, from the ground, with no ladders on your house. We clean the inside by hand, too. See a spot within 14 days? We come back free.</p>
+<p class="lead">You don’t lift a finger. You don’t climb a ladder. You don’t pay until the job is done.</p>
+<p class="lead"><strong>Our 14-Day Spot-Free Guarantee: find one spot, and we clean it again. Free.</strong></p>
 <div class="actions"><a class="btn" href="#quote">Get a free quote</a><a class="call" href="tel:{TEL}">Call {PHONE}</a></div></div>
-<figure class="window"><div class="glass">{img("pool-home","Two-story home with a tile roof and swimming pool, seen through a window",False)}<canvas aria-hidden="true"></canvas></div>
+<figure class="window"><div class="glass">{img("garden-home","Two-story home with arched windows, a garden and a pool, seen through a window",False)}<canvas aria-hidden="true"></canvas></div>
 <figcaption><span id="hint" aria-live="polite">A real home we cleaned.</span><button type="button" hidden>clean the whole window</button></figcaption></figure>
 </div></section>
-<div class="facts"><ul class="wrap"><li>Inside and outside windows</li><li>Family-owned</li><li>$1 million liability coverage</li><li>English and Spanish</li></ul></div>
+<div class="facts"><ul class="wrap"><li>Inside and outside windows</li><li>Family-owned</li><li>English and Spanish</li></ul></div>
 
 <section class="band" id="areas"><div class="wrap split"><div><h2>Six neighborhoods. Six different kinds of homes.</h2><p class="lead">A tall house in West U needs a different plan than an estate in Piney Point. Pick yours to see how we handle it.</p></div><ul class="areas">{areas}</ul></div></section>
 
-<section class="band stone" id="services"><div class="wrap services">{img("pole","A water-fed pole scrubbing tall windows on a stucco home")}
+<section class="band stone" id="services"><div class="wrap services">{img("living-room","Living room with tall, clear black-framed windows looking out on a garden")}
 <div><h2>What we take care of</h2><dl>
 <dt>Outside windows</dt><dd>Glass, frames and sills, scrubbed and rinsed with pure water that dries without spots.</dd>
 <dt>Inside windows</dt><dd>Cleaned by hand, one pane at a time. We watch your floors and furniture the whole way.</dd>
@@ -150,9 +150,9 @@ def home():
 <dt>House and patio washing</dt><dd>A gentle wash for stucco and siding. A stronger one for driveways, stone and pool decks.</dd>
 <dt>Solar panels</dt><dd>Pure water and a soft brush. No harsh chemicals.</dd></dl></div></div></section>
 
-<section class="band night"><div class="wrap proof"><div><h2>Drag the line. See the difference.</h2><p class="lead">This is one of our real jobs: outside windows plus a wash on the stucco. Same house, same angle.</p>
-<div class="pair"><figure>{img("stone-before","Dark, stained flagstone patio before washing")}<figcaption>Stone patio, before</figcaption></figure><figure>{img("stone-after","The same flagstone patio after washing, with warm color showing")}<figcaption>Same patio, after</figcaption></figure></div></div>
-<div class="compare">{img("stucco-after","Stucco home after cleaning")}{img("stucco-before","The same stucco home before cleaning",True,"b")}<i></i><b>Before</b><b>After</b><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div></div></section>
+<section class="band night"><div class="wrap proof"><div><h2>Drag the line. See the difference.</h2><p class="lead">These are our real jobs. Same driveway, before and after we washed it. The windows get the same care.</p>
+<div class="pair"><figure>{img("pool-deck-before","Dull, stained pool deck before washing")}<figcaption>Pool deck, before</figcaption></figure><figure>{img("pool-deck-after","The same pool deck after washing, with warm color showing")}<figcaption>Same deck, after</figcaption></figure></div></div>
+<div class="compare">{img("driveway-after","Driveway after washing, with warm color showing")}{img("driveway-before","The same driveway before washing, gray and stained",True,"b")}<i></i><b>Before</b><b>After</b><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div></div></section>
 
 <section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps">
 <li><h3>Tell us about your home</h3><p>Fill out the form or call. Mention gates, pets, old windows or anything we should know.</p></li>
@@ -175,7 +175,7 @@ def home():
 def area_page(a):
     others = "".join(f'<li><a href="../{o["slug"]}/"><strong>{o["name"]}</strong><span>{o["line"]}</span></a></li>' for o in AREAS if o is not a)
     return f"""
-<section class="hero local"><div class="wrap"><div><h1>{a["h1"]}</h1><p class="lead">Inside and outside windows. Pure water, no ladders on your house, and a free re-clean if you see a spot within 14 days.</p>
+<section class="hero local"><div class="wrap"><div><h1>{a["h1"]}</h1><p class="lead">Inside and out. You don’t pay until the job is done. <strong>Our 14-Day Spot-Free Guarantee: find one spot, and we clean it again. Free.</strong></p>
 <div class="actions"><a class="btn" href="../#quote">Get a free quote</a><a class="call" href="tel:{TEL}">Call {PHONE}</a></div></div>{img(a["img"],a["alt"],False,"",'../')}</div></section>
 <section class="band"><div class="wrap split"><h2>What {a["name"]} homes need</h2><div class="prose">{"".join(f"<p>{t}</p>" for t in a["intro"])}<h3>{a["fh"]}</h3><p>{a["ft"]}</p></div></div></section>
 <section class="band stone"><div class="wrap split"><div><h2>Starting prices</h2><p class="lead">No contract. You pay after each visit.</p><div class="actions"><a class="btn" href="../#quote">Get a free quote</a></div></div><div>{price_table()}</div></div></section>

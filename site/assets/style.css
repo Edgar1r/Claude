@@ -104,7 +104,7 @@ details p{padding-bottom:1.3rem;color:var(--soft)}
 .foot small{display:block;margin-top:2.5rem;font-size:.87rem;max-width:90ch}
 .foot .brand{margin-bottom:1rem}
 
-.local img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.local img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 12%}
 .prose p+p{margin-top:1rem}.prose h2{margin-bottom:1.2rem}.prose h3{margin:2rem 0 .5rem}
 .bar{display:none}
 @media(max-width:1020px){.top nav{display:none}}
