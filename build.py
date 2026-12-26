@@ -89,12 +89,12 @@ def price_table():
 
 def page(title, desc, path, p, body, area=None):
     canon = f'<link rel="canonical" href="{URL}/{path}"><meta property="og:url" content="{URL}/{path}"><meta property="og:image" content="{URL}/assets/pool-home.webp">' if URL else ""
-    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Blitz Window Cleaning",
+    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Blitz Exterior Cleaning",
           "telephone": TEL, "email": EMAIL, "url": f"{URL}/{path}" if URL else MAIN, "sameAs": [MAIN], "priceRange": "$$",
           "areaServed": [f'{a["name"]}, TX' for a in ([area] if area else AREAS)],
           "openingHours": "Mo-Sa 09:00-18:00"}
     links = "".join(f'<li><a href="{p}{a["slug"]}/">{a["name"]}</a></li>' for a in AREAS)
-    logo = lambda word: f'<a class="brand" href="{p or "./"}" aria-label="Blitz Window Cleaning home">{img("shield","",False,"s",p)}{img(word,"Blitz Window Cleaning",False,"w",p)}</a>'
+    logo = lambda word: f'<a class="brand" href="{p or "./"}" aria-label="Blitz Exterior Cleaning home">{img("shield","",False,"s",p)}{img(word,"Blitz Exterior Cleaning",False,"w",p)}</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -119,10 +119,10 @@ def page(title, desc, path, p, body, area=None):
 {body}
 </main>
 <footer class="foot"><div class="wrap"><div class="cols">
-<div>{logo("word-light")}<p>Family-owned window cleaning for River Oaks, West University Place, Bellaire and the Memorial Villages.</p></div>
+<div>{logo("word-light")}<p>Blitz Exterior Cleaning. Inside and outside window cleaning for River Oaks, West University Place, Bellaire and the Memorial Villages. Same family-owned company as Blitz Window Cleaning.</p></div>
 <ul>{links}</ul>
-<ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Monday to Saturday, 9am to 6pm</li><li lang="es">Hablamos español</li><li><a href="{MAIN}">Main Blitz website</a></li></ul>
-</div><small>By giving us your phone number you agree to receive texts from Blitz Window Cleaning about your service. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a href="{MAIN}/privacy/">Privacy policy</a>, <a href="{MAIN}/terms/">terms</a> and <a href="{MAIN}/sms-opt-in/">text message details</a>.</small></div></footer>
+<ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Monday to Saturday, 9am to 6pm</li><li lang="es">Hablamos español</li><li><a href="{MAIN}">Blitz Window Cleaning, North Houston</a></li></ul>
+</div><small>By giving us your phone number you agree to receive texts from Blitz Exterior Cleaning (Blitz Window Cleaning) about your service. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a href="{MAIN}/privacy/">Privacy policy</a>, <a href="{MAIN}/terms/">terms</a> and <a href="{MAIN}/sms-opt-in/">text message details</a>.</small></div></footer>
 <div class="bar"><a href="tel:{TEL}">Call us</a><a href="{p}#quote">Free quote</a></div>
 <script src="{p}assets/site.js" defer></script>
 </body></html>"""
@@ -132,12 +132,12 @@ def home():
     return f"""
 <section class="hero"><div class="wrap">
 <div><h1>Spot-free windows in River Oaks, West U, Bellaire and the Villages</h1>
-<p class="lead">Your local Blitz technician cleans the outside glass with purified water, from the ground, with no ladders on your house. See a spot within 14 days? We come back free.</p>
+<p class="lead">Your local Blitz technician cleans the outside glass with purified water, from the ground, with no ladders on your house. We clean the inside by hand, too. See a spot within 14 days? We come back free.</p>
 <div class="actions"><a class="btn" href="#quote">Get a free quote</a><a class="call" href="tel:{TEL}">Call {PHONE}</a></div></div>
 <figure class="window"><div class="glass">{img("pool-home","Two-story home with a tile roof and swimming pool, seen through a window",False)}<canvas aria-hidden="true"></canvas></div>
 <figcaption><span id="hint" aria-live="polite">A real home we cleaned.</span><button type="button" hidden>clean the whole window</button></figcaption></figure>
 </div></section>
-<div class="facts"><ul class="wrap"><li>5.0 stars on Google</li><li>Family-owned</li><li>$1 million liability coverage</li><li>English and Spanish</li></ul></div>
+<div class="facts"><ul class="wrap"><li>Inside and outside windows</li><li>Family-owned</li><li>$1 million liability coverage</li><li>English and Spanish</li></ul></div>
 
 <section class="band" id="areas"><div class="wrap split"><div><h2>Six neighborhoods. Six different kinds of homes.</h2><p class="lead">A tall house in West U needs a different plan than an estate in Piney Point. Pick yours to see how we handle it.</p></div><ul class="areas">{areas}</ul></div></section>
 
@@ -161,21 +161,21 @@ def home():
 
 <section class="band stone" id="prices"><div class="wrap split"><div><h2>Prices you can see before you call</h2><p class="lead">Most people have to call three companies to get a number. Here is ours.</p><p class="lead">Visits every three months cost less because the glass never gets that dirty again.</p></div><div>{price_table()}</div></div></section>
 
-<section class="band" id="reviews"><div class="wrap"><h2>What customers say</h2><div class="quotes">
+<section class="band" id="reviews"><div class="wrap"><h2>What customers say</h2><p class="lead">These reviews are for Blitz Window Cleaning, our main company in North Houston.</p><div class="quotes">
 <blockquote><p>“Edgar and his team did a fantastic job cleaning our windows and they are super friendly and very professional... look forward to having them every year!”</p><footer>Karen H., Houston</footer></blockquote>
 <div><blockquote><p>“Edgar was punctual, hardworking and respectful. He cleaned all our exterior windows thoroughly and very well.”</p><footer>James T., Sugar Land</footer></blockquote>
 <blockquote><p>“Showed up right on time, was understanding of our family's needs.”</p><footer>Maria L., The Woodlands</footer></blockquote></div></div>
-<div class="actions"><a class="call" href="{GOOGLE}" target="_blank" rel="noopener">Read all our Google reviews</a></div></div></section>
+<div class="actions"><a class="call" href="{GOOGLE}" target="_blank" rel="noopener">Read the Blitz Window Cleaning reviews on Google</a></div></div></section>
 
 <section class="band stone"><div class="wrap split"><h2>Good questions to ask any window cleaner</h2><div>{faq(FAQS)}</div></div></section>
 
 <section class="band night quote" id="quote"><div class="wrap"><h2>Get your free quote</h2><p class="lead">It takes about two minutes, with no payment. Rather talk? Call <a href="tel:{TEL}">{PHONE}</a>. If the form does not load, <a href="{FORM}" target="_blank" rel="noopener">open it in a new tab</a>.</p>
-<iframe src="{FORM}" title="Blitz Window Cleaning free quote form" loading="lazy"></iframe></div></section>"""
+<iframe src="{FORM}" title="Blitz Exterior Cleaning free quote form" loading="lazy"></iframe></div></section>"""
 
 def area_page(a):
     others = "".join(f'<li><a href="../{o["slug"]}/"><strong>{o["name"]}</strong><span>{o["line"]}</span></a></li>' for o in AREAS if o is not a)
     return f"""
-<section class="hero local"><div class="wrap"><div><h1>{a["h1"]}</h1><p class="lead">Pure water, no ladders on your house, and a free re-clean if you see a spot within 14 days.</p>
+<section class="hero local"><div class="wrap"><div><h1>{a["h1"]}</h1><p class="lead">Inside and outside windows. Pure water, no ladders on your house, and a free re-clean if you see a spot within 14 days.</p>
 <div class="actions"><a class="btn" href="../#quote">Get a free quote</a><a class="call" href="tel:{TEL}">Call {PHONE}</a></div></div>{img(a["img"],a["alt"],False,"",'../')}</div></section>
 <section class="band"><div class="wrap split"><h2>What {a["name"]} homes need</h2><div class="prose">{"".join(f"<p>{t}</p>" for t in a["intro"])}<h3>{a["fh"]}</h3><p>{a["ft"]}</p></div></div></section>
 <section class="band stone"><div class="wrap split"><div><h2>Starting prices</h2><p class="lead">No contract. You pay after each visit.</p><div class="actions"><a class="btn" href="../#quote">Get a free quote</a></div></div><div>{price_table()}</div></div></section>
@@ -187,10 +187,10 @@ def write(path, text):
 
 shutil.rmtree(DIST, ignore_errors=True)
 shutil.copytree(ROOT / "site/assets", DIST / "assets")
-write("index.html", page("Window Cleaning in River Oaks, West U, Bellaire & Memorial Villages | Blitz",
+write("index.html", page("Window Cleaning in River Oaks, West U, Bellaire & Memorial Villages | Blitz Exterior Cleaning",
   "Spot-free window cleaning for River Oaks, West University, Bellaire, Bunker Hill, Piney Point and Hunters Creek. Pure water, clear prices, 14-day guarantee.", "", "", home()))
 for a in AREAS:
-    write(f'{a["slug"]}/index.html', page(f'{a["name"]} Window Cleaning | Blitz Window Cleaning',
+    write(f'{a["slug"]}/index.html', page(f'{a["name"]} Window Cleaning | Blitz Exterior Cleaning',
       f'Window cleaning in {a["name"]}, TX. {a["line"]}. Pure water, no ladders on your house, 14-day spot-free guarantee. Free quotes.', f'{a["slug"]}/', "../", area_page(a), a))
 if URL:
     locs = "".join(f"<url><loc>{URL}/{s}</loc></url>" for s in [""] + [a["slug"] + "/" for a in AREAS])

@@ -1,4 +1,4 @@
-# Blitz Window Cleaning: River Oaks, West U, Bellaire and the Memorial Villages
+# Blitz Exterior Cleaning: River Oaks, West U, Bellaire and the Memorial Villages
 
 Static site, 7 pages. No dependencies beyond Python 3.
 
